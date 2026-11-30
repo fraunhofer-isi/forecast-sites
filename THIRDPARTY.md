@@ -5086,7 +5086,7 @@ ISC LICENSE
 ----------------------------------------
 
 Package: platformdirs
-Version: 4.14.8
+Version: 4.14.9
 License: MIT
 URL: https://github.com/tox-dev/platformdirs
 
