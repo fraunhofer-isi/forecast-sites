@@ -2515,7 +2515,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ----------------------------------------
 
 Package: narwhals
-Version: 2.29.0
+Version: 2.30.0
 License: MIT
 URL: https://github.com/narwhals-dev/narwhals
 
@@ -4683,7 +4683,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ----------------------------------------
 
 Package: pandas
-Version: 3.1.1
+Version: 3.1.2
 License: BSD-3-Clause
 URL: https://pandas.pydata.org
 
