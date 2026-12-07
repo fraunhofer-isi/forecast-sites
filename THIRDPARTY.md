@@ -1466,7 +1466,7 @@ SOFTWARE.
 ----------------------------------------
 
 Package: geopandas
-Version: 1.2.0
+Version: 1.2.1
 License: BSD-3-Clause
 URL: https://github.com/geopandas/geopandas
 
@@ -1499,7 +1499,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ----------------------------------------
 
 Package: idna
-Version: 3.20
+Version: 3.21
 License: BSD-3-Clause
 URL: https://github.com/kjd/idna
 
@@ -1650,8 +1650,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ----------------------------------------
 
 Package: ipython_pygments_lexers
-Version: 1.1.1
-License: BSD License
+Version: 1.2.0
+License: BSD-3-Clause
 URL: https://github.com/ipython/ipython-pygments-lexers
 
 BSD 3-Clause License
@@ -8427,7 +8427,7 @@ That's all there is to it!
 ----------------------------------------
 
 Package: soupsieve
-Version: 4.1.3
+Version: 4.1.4
 License: MIT License
 URL: https://github.com/facelessuser/soupsieve
 
@@ -8552,7 +8552,7 @@ THE SOFTWARE.
 ----------------------------------------
 
 Package: tornado
-Version: 6.6.1
+Version: 6.6.2
 License: Apache Software License
 URL: http://www.tornadoweb.org/
 
