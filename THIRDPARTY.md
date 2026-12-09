@@ -1759,7 +1759,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ----------------------------------------
 
 Package: jedi
-Version: 0.20.1
+Version: 0.20.2
 License: MIT License
 URL: https://github.com/davidhalter/jedi
 
@@ -2515,7 +2515,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ----------------------------------------
 
 Package: narwhals
-Version: 2.30.0
+Version: 2.31.0
 License: MIT
 URL: https://github.com/narwhals-dev/narwhals
 
@@ -4965,7 +4965,7 @@ DEALINGS IN THE SOFTWARE.
 ----------------------------------------
 
 Package: parso
-Version: 0.8.7
+Version: 0.8.8
 License: MIT License
 URL: https://github.com/davidhalter/parso
 
@@ -5086,7 +5086,7 @@ ISC LICENSE
 ----------------------------------------
 
 Package: platformdirs
-Version: 4.14.9
+Version: 4.14.10
 License: MIT
 URL: https://github.com/tox-dev/platformdirs
 
