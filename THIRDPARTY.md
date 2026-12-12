@@ -1499,7 +1499,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ----------------------------------------
 
 Package: idna
-Version: 3.21
+Version: 3.22
 License: BSD-3-Clause
 URL: https://github.com/kjd/idna
 
@@ -6598,7 +6598,7 @@ OR OTHER DEALINGS IN THE SOFTWARE.
 ----------------------------------------
 
 Package: scikit-learn
-Version: 1.9.1
+Version: 1.10.0
 License: BSD-3-Clause
 URL: https://scikit-learn.org
 
