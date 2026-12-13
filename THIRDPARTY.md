@@ -8427,7 +8427,7 @@ That's all there is to it!
 ----------------------------------------
 
 Package: soupsieve
-Version: 4.1.4
+Version: 4.1.5
 License: MIT License
 URL: https://github.com/facelessuser/soupsieve
 
