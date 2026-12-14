@@ -51,6 +51,62 @@ class TestValidateAndFix:
 
         assert sut.process_execution_counts['mocked_process'] == 0
 
+    def test_small_positive_process_execution_count_is_set_to_zero(self, sut):
+        sut.process_execution_counts = {'mocked_process': 5e-4}
+        sut.purchased_carrier_amounts = {}
+
+        sut._validate_and_fix()
+
+        assert sut.process_execution_counts['mocked_process'] == 0
+
+    def test_negative_process_execution_count_within_tolerance_is_set_to_zero(self, sut):
+        # -5e-4 is within the tolerance of 1e-3: noise, not an optimizer bug
+        sut.process_execution_counts = {'mocked_process': -5e-4}
+        sut.purchased_carrier_amounts = {}
+
+        sut._validate_and_fix()
+
+        assert sut.process_execution_counts['mocked_process'] == 0
+
+    def test_process_execution_count_at_minus_tolerance_is_set_to_zero(self, sut):
+        sut.process_execution_counts = {'mocked_process': -1e-3}
+        sut.purchased_carrier_amounts = {}
+
+        sut._validate_and_fix()
+
+        assert sut.process_execution_counts['mocked_process'] == 0
+
+    def test_small_negative_purchased_carrier_amount_is_set_to_zero(self, sut):
+        sut.process_execution_counts = {}
+        sut.purchased_carrier_amounts = {'mocked_carrier': -5e-4}
+
+        sut._validate_and_fix()
+
+        assert sut.purchased_carrier_amounts['mocked_carrier'] == 0
+
+    def test_small_positive_purchased_carrier_amount_is_kept(self, sut):
+        sut.process_execution_counts = {}
+        sut.purchased_carrier_amounts = {'mocked_carrier': 5e-4}
+
+        sut._validate_and_fix()
+
+        assert sut.purchased_carrier_amounts['mocked_carrier'] == 5e-4
+
+    def test_purchased_carrier_amount_below_minus_tolerance_raises(self, sut):
+        sut.process_execution_counts = {}
+        sut.purchased_carrier_amounts = {'mocked_carrier': -2e-3}
+
+        with pytest.raises(ValueError, match='must not be negative'):
+            sut._validate_and_fix()
+
+    def test_process_execution_count_above_tolerance_is_kept(self, sut):
+        sut.process_execution_counts = {'mocked_process': 2e-3}
+        sut.purchased_carrier_amounts = {}
+
+        sut._validate_and_fix()
+
+        assert sut.process_execution_counts['mocked_process'] == 2e-3
+
     def test_negative_purchased_carrier_amount(self, sut):
         sut.process_execution_counts = {}
         sut.purchased_carrier_amounts = {'mocked_carrier': -1}

@@ -7,7 +7,8 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-VERY_SMALL_NEGATIVE_PROCESS_EXECUTION_THRESHOLD = 1e-3
+# Solver noise: values within +/- this tolerance are treated as 0, values below -tolerance are an error
+PROCESS_EXECUTION_COUNT_TOLERANCE = 1e-3
 
 
 class OptimizationResult:
@@ -71,27 +72,31 @@ class OptimizationResult:
         return carriers
 
     def _validate_and_fix(self):
-        linear_optimization_tolerance = -1e-5
         for (
             process_option,
             process_execution_count,
         ) in self.process_execution_counts.items():
             # Three-tier validation for process execution counts:
-            # 1. Hard error for significantly negative values (optimizer bug)
-            # 2. Warning for small negative values (numerical noise)
-            # 3. Pass-through for non-negative or very small negative values
-            if process_execution_count < linear_optimization_tolerance:
+            # 1. Hard error for values below -tolerance (optimizer bug)
+            # 2. Values within +/- tolerance (boundaries included) are numerical noise and set to 0
+            # 3. Pass-through for values above the tolerance
+            if process_execution_count < -PROCESS_EXECUTION_COUNT_TOLERANCE:
                 message = f'Process execution count must not be negative for {process_option}: {process_execution_count}'
                 raise ValueError(message)
-            if process_execution_count < VERY_SMALL_NEGATIVE_PROCESS_EXECUTION_THRESHOLD:
+            if process_execution_count != 0 and abs(process_execution_count) <= PROCESS_EXECUTION_COUNT_TOLERANCE:
                 logger.debug(
-                    'Process execution count is slightly negative (%.2e) for %s; treating as 0',
+                    'Process execution count is within the solver tolerance (%.2e) for %s; treating as 0',
                     process_execution_count,
                     process_option,
                 )
                 self.process_execution_counts[process_option] = 0
 
         for carrier, amount in self.purchased_carrier_amounts.items():
-            if amount < linear_optimization_tolerance:
+            # same tolerance as for the counts: below -tolerance an error, small negative noise is set to 0 (a purchased
+            # amount must not be negative); positive amounts are kept as they are
+            if amount < -PROCESS_EXECUTION_COUNT_TOLERANCE:
                 message = f'Purchased carrier amount must not be negative for carrier {carrier}.'
                 raise ValueError(message)
+            if amount < 0:
+                logger.debug('Purchased amount of %s is within the solver tolerance (%.2e); treating as 0', carrier, amount)
+                self.purchased_carrier_amounts[carrier] = 0
