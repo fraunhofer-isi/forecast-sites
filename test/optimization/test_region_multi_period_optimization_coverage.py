@@ -122,6 +122,18 @@ class TestRegionMultiPeriodOptimizationCoverage(unittest.TestCase):
         # new_capacity_index should be used (line 89)
         assert rmpo._total_variables > 0
 
+    def test_installed_process_repair_cost_covers_only_the_years_of_its_period(self):
+        """Test the repair cost horizon of an installed process ends with the last year of its period (5 years, not 6)."""
+        rmpo = _build_rmpo()
+        pu = rmpo._production_units[0]
+        installed_process = rmpo._process_options_by_pu[pu][0].process
+
+        calls = installed_process.invest_cost_in_euro_per_process_count.call_args_list
+        horizons = [call.args[2]['rolling_planning_horizon_in_years'] for call in calls]
+
+        assert horizons
+        assert set(horizons) == {4}
+
     def test_new_capacity_cost_uses_capex_net_of_funding(self):
         """Test the capex factor is applied before the funding is deducted and salvage refers to the net capex."""
         rmpo = _build_rmpo()

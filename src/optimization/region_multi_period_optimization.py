@@ -148,7 +148,9 @@ class RegionMultiPeriodOptimization:
 
                     if isinstance(process, InstalledProcess):
                         period_opts = dict(simulation_options)
-                        period_opts['rolling_planning_horizon_in_years'] = len(years)
+                        # _planning_years includes its end year: a horizon of len(years) - 1 covers exactly the years of
+                        # this period (the first year of the next period is charged there)
+                        period_opts['rolling_planning_horizon_in_years'] = len(years) - 1
                         repair = process.invest_cost_in_euro_per_process_count(year, interest_rate, period_opts)
                         discount_to_start = 1.0 / (1 + interest_rate) ** (year - self._year)
                         total_cost += repair * discount_to_start
