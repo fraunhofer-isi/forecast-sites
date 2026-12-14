@@ -50,6 +50,7 @@ def _create_mock_template_process(tech_available_at_year=2015):
     process.net_capex_in_euro_per_process_count.return_value = 500.0
     process.tech_available_at_year = tech_available_at_year
     process.lifetime_in_years = 30
+    process.repair_cost_factor.return_value = 0.0
     process.netto_produced_or_consumed_amount_per_process_count.return_value = 3.0
     process.emission.direct_emissions_in_t_co2_per_process_count.return_value = 1.0
     process.emission.captured_emission_in_t_co2_per_process_count = 0.2
@@ -151,6 +152,21 @@ class TestRegionMultiPeriodOptimizationCoverage(unittest.TestCase):
         salvage = rmpo._salvage_value_in_euro(net_capex, 2020, 30, 0.05, simulation_options)
         assert objective[rmpo._new_capacity_index(pu, 0, 1)] == pytest.approx(net_capex - salvage)
         template_process.net_capex_in_euro_per_process_count.assert_any_call(2020, simulation_options, 0.8)
+
+    def test_new_capacity_cost_includes_the_extra_years_charge(self):
+        """The charge for the years past the lifetime is added to the new-capacity coefficient of every period."""
+        rmpo = _build_rmpo()
+        pu = rmpo._production_units[0]
+        simulation_options = rmpo._context.simulation_options
+        indices = [rmpo._new_capacity_index(pu, period, 1) for period in range(len(rmpo._simulation_periods))]
+
+        with mock.patch.object(RegionMultiPeriodOptimization, '_extra_years_charge_in_euro', return_value=0.0):
+            without_charge = rmpo._build_objective(0.05, simulation_options)
+        with mock.patch.object(RegionMultiPeriodOptimization, '_extra_years_charge_in_euro', return_value=7.0):
+            with_charge = rmpo._build_objective(0.05, simulation_options)
+
+        for index in indices:
+            assert with_charge[index] == pytest.approx(without_charge[index] + 7.0)
 
     def test_fully_funded_process_stays_penalized_in_start_year(self):
         """Regression guard for D1: the start year factor must not be neutralized by full funding."""

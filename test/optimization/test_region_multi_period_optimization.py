@@ -156,6 +156,100 @@ class TestRegionMultiPeriodOptimizationTimeHelpers(unittest.TestCase):
         assert end == 2034
 
 
+_OPTIONS_2020_TO_2030 = {'year_increment': 5, 'end_year': 2030}  # periods 2020, 2025, 2030; horizon end 2035
+
+
+@pytest.fixture
+def periods_2020_to_2030():
+    """A RegionMultiPeriodOptimization stand-in with the periods 2020, 2025, 2030 and the real time helpers."""
+    opt = mock.MagicMock(spec=RegionMultiPeriodOptimization)
+    for name in ['_years_in_period', '_service_end_year', '_extra_years_charge_in_euro']:
+        setattr(opt, name, getattr(RegionMultiPeriodOptimization, name).__get__(opt))
+    opt._simulation_periods = [2020, 2025, 2030]
+    opt._num_periods = 3
+    opt._year = 2020
+    return opt
+
+
+def _process(lifetime, life_extension_factor, capex):
+    """A process whose repair cost follows AbstractProcess.repair_cost_factor."""
+    process = mock.MagicMock()
+    process.lifetime_in_years = lifetime
+    process.repair_cost_factor.side_effect = lambda age: 0 if age < lifetime else life_extension_factor * (age - lifetime + 1)
+    process.capex_in_euro_per_process_count.return_value = capex
+    return process
+
+
+class TestRegionMultiPeriodOptimizationExtraYearsPastLifetime:
+    """
+    A plant whose lifetime ends between two period starts runs until the next period start.
+
+    Modelling decision: these extra years cost the cheaper of the capex share (net capex / lifetime per year) and the
+    repair cost of running past the lifetime, chosen once for all extra years of the plant, each year discounted on its
+    own. The salvage value for lifetimes reaching beyond the horizon stays unchanged.
+    """
+
+    @pytest.mark.parametrize(
+        ('period_index', 'lifetime', 'expected'),
+        [
+            (0, 3, 2025),  # ends within the first period
+            (0, 5, 2025),  # ends exactly at the next period start
+            (0, 6, 2030),  # rounded up to the next period start
+            (0, 10, 2030),
+            (0, 11, 2035),
+            (0, 30, 2035),  # cut at the end of the horizon
+            (1, 6, 2035),
+        ],
+    )
+    def test_service_end_year_rounds_the_lifetime_up_to_the_next_period_start(
+        self, periods_2020_to_2030, period_index, lifetime, expected
+    ):
+        assert periods_2020_to_2030._service_end_year(period_index, lifetime, _OPTIONS_2020_TO_2030) == expected
+
+    @pytest.mark.parametrize('lifetime', [5, 10, 15, 30, 0])
+    def test_no_charge_without_extra_years(self, periods_2020_to_2030, lifetime):
+        """Lifetimes that end at a period start, reach beyond the horizon (salvage value instead), or are zero."""
+        process = _process(lifetime, life_extension_factor=0.1, capex=100.0)
+
+        charge = periods_2020_to_2030._extra_years_charge_in_euro(process, 100.0, 0, 0.05, _OPTIONS_2020_TO_2030)
+
+        assert charge == 0.0
+
+    def test_cheap_repair_is_charged_per_extra_year(self, periods_2020_to_2030):
+        """Lifetime 7 built 2020: runs 2027-2029 past its lifetime, at 1, 2 and 3 x 1 % of the capex."""
+        process = _process(7, life_extension_factor=0.01, capex=100.0)
+
+        charge = periods_2020_to_2030._extra_years_charge_in_euro(process, 100.0, 0, 0.05, _OPTIONS_2020_TO_2030)
+
+        expected = sum(n * 1.0 / 1.05 ** (year - 2020) for n, year in [(1, 2027), (2, 2028), (3, 2029)])
+        assert charge == pytest.approx(expected)
+
+    def test_expensive_repair_is_capped_at_the_capex_share(self, periods_2020_to_2030):
+        """Repair at 50 % of the capex per year is dearer than the capex share 100 / 7 per year."""
+        process = _process(7, life_extension_factor=0.5, capex=100.0)
+
+        charge = periods_2020_to_2030._extra_years_charge_in_euro(process, 100.0, 0, 0.05, _OPTIONS_2020_TO_2030)
+
+        expected = sum(100.0 / 7 / 1.05 ** (year - 2020) for year in [2027, 2028, 2029])
+        assert charge == pytest.approx(expected)
+
+    def test_the_choice_is_made_once_for_all_extra_years(self, periods_2020_to_2030):
+        """Repair at 6, 12 and 18 is cheaper in total (36) than the capex share 3 x 100 / 7, though not in 2029."""
+        process = _process(7, life_extension_factor=0.06, capex=100.0)
+
+        charge = periods_2020_to_2030._extra_years_charge_in_euro(process, 100.0, 0, 0.0, _OPTIONS_2020_TO_2030)
+
+        assert charge == pytest.approx(6.0 + 12.0 + 18.0)
+
+    def test_capex_share_uses_the_net_capex(self, periods_2020_to_2030):
+        """The capex share refers to the net capex (after funding), like the investment term and the salvage value."""
+        process = _process(7, life_extension_factor=0.5, capex=100.0)
+
+        charge = periods_2020_to_2030._extra_years_charge_in_euro(process, 70.0, 0, 0.0, _OPTIONS_2020_TO_2030)
+
+        assert charge == pytest.approx(3 * 70.0 / 7)
+
+
 class TestRegionMultiPeriodOptimizationEmptyProductionUnits(unittest.TestCase):
     """Tests for edge cases with no production units."""
 

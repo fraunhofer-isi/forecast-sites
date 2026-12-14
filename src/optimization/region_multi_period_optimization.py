@@ -4,6 +4,7 @@
 # AI-assisted code generation was used during development.
 
 import logging
+import math
 
 import numpy as np
 from scipy import optimize as scipy_optimize
@@ -113,6 +114,56 @@ class RegionMultiPeriodOptimization:
         discount = 1.0 / (1 + interest_rate) ** (horizon_end_year - self._year)
         return capex * salvage_fraction * discount
 
+    def _service_end_year(self, period_index, lifetime, simulation_options):
+        """
+        Return the first year after the last year in which a plant built in a period is available.
+
+        A plant is available in every period that starts before its lifetime has ended (_capacity_linking_constraints),
+        and then for all years of that period, because it can only be replaced at the next period start. So a lifetime
+        ending between two period starts is rounded up to the next period start (at most the end of the horizon).
+        """
+        build_year = self._simulation_periods[period_index]
+        service_end_year = build_year
+        for later_index in range(period_index, self._num_periods):
+            if self._simulation_periods[later_index] - build_year < lifetime:
+                service_end_year = self._years_in_period(later_index, simulation_options)[-1] + 1
+        return service_end_year
+
+    def _extra_years_charge_in_euro(self, process, net_capex, period_index, interest_rate, simulation_options):
+        """
+        Return the cost of the years a plant built in a period runs past its lifetime, discounted to the start year.
+
+        A lifetime ending between two period starts makes the plant run until the next period start (_service_end_year).
+        These extra years cost the cheaper of two options, chosen once for all extra years of the plant; every year is
+        discounted on its own:
+
+        * the capex share, net capex / lifetime per year (as if the lifetime were that much longer)
+        * the repair cost of running past the lifetime, repair_cost_factor(age) x capex of the year, as for installed
+          plants (InstalledProcess.invest_cost_in_euro_per_process_count)
+
+        The capex share refers to the net capex (after the investment funding, scaled in the start year) like the
+        investment term; the repair cost to the gross capex, as for installed plants, where funding never pays for running
+        past the lifetime. A lifetime reaching beyond the end of the horizon has no extra years; its remaining value is the
+        salvage value.
+        """
+        lifetime = process.lifetime_in_years
+        if lifetime <= 0:
+            return 0.0
+        build_year = self._simulation_periods[period_index]
+        service_end_year = self._service_end_year(period_index, lifetime, simulation_options)
+        capex_per_year = net_capex / lifetime
+        capex_share = 0.0
+        repair = 0.0
+        for year in range(build_year + math.ceil(lifetime), service_end_year):
+            discount = 1.0 / (1 + interest_rate) ** (year - self._year)
+            capex_share += capex_per_year * discount
+            repair += (
+                process.repair_cost_factor(year - build_year)
+                * process.capex_in_euro_per_process_count(year, simulation_options)
+                * discount
+            )
+        return min(capex_share, repair)
+
     def _budget_end_year(self, simulation_options):
         configured = simulation_options.get('emission_budget_end_year')
         if configured is not None:
@@ -166,7 +217,7 @@ class RegionMultiPeriodOptimization:
                         total_carrier_cost += cost * discount
                     c[self._carrier_index(pu, period_index, ci)] = total_carrier_cost
 
-                # new_capacity coefficients: CAPEX - salvage
+                # new_capacity coefficients: CAPEX - salvage + extra years past the lifetime
                 for pi, po in enumerate(proc_options):
                     process = po.process
                     idx = self._new_capacity_index(pu, period_index, pi)
@@ -183,7 +234,10 @@ class RegionMultiPeriodOptimization:
                     salvage = self._salvage_value_in_euro(
                         net_capex, year, process.lifetime_in_years, interest_rate, simulation_options
                     )
-                    c[idx] = net_capex * discount - salvage
+                    extra_years_charge = self._extra_years_charge_in_euro(
+                        process, net_capex, period_index, interest_rate, simulation_options
+                    )
+                    c[idx] = net_capex * discount - salvage + extra_years_charge
 
         return c
 
