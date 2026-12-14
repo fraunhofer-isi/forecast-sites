@@ -41,6 +41,8 @@ def index_columns(df):
 
 
 def ensure_year_columns_exist(df, expected_years):
+    """Return a copy of df with an empty column for every expected year that is missing; df itself is not changed."""
+    df = df.copy()
     for year in expected_years:
         column_name = f'Y{year}'
         if column_name not in df.columns:

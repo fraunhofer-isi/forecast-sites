@@ -87,6 +87,14 @@ def test_ensure_year_columns_exist():
     assert result['Y2022'].isna().all()
 
 
+def test_ensure_year_columns_exist_does_not_change_the_input():
+    df = pd.DataFrame({'id': [1], 'Y2020': [10]})
+
+    data_frame_utils.ensure_year_columns_exist(df, [2020, 2021])
+
+    assert list(df.columns) == ['id', 'Y2020']
+
+
 def test_reverse_sign_of_value_columns():
     df = pd.DataFrame(
         {
