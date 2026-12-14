@@ -194,6 +194,14 @@ class TestResolveScenarioName:
 
         assert result == 'Green'
 
+    def test_returns_name_with_id_scenario_key_column(self) -> None:
+        """Finds the scenario in a table whose key column is named id_scenario."""
+        scenario_df = pd.DataFrame({'id_scenario': [1, 2], 'name': ['Baseline', 'Green']})
+
+        result = resolve_scenario_name(2, scenario_df)
+
+        assert result == 'Green'
+
     def test_returns_last_scenario_id_when_no_df(self) -> None:
         """Returns id_scenario as string when no dataframe."""
         result = resolve_scenario_name(42, None)

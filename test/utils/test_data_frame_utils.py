@@ -8,6 +8,25 @@ import pandas as pd
 from utils import data_frame_utils
 
 
+def test_id_name_mapping_with_standard_id_column():
+    table = pd.DataFrame({'id': [1, 2], 'name': ['Germany', 'France']})
+
+    assert data_frame_utils.id_name_mapping(table, entity='region') == {1: 'Germany', 2: 'France'}
+
+
+def test_id_name_mapping_with_entity_id_column():
+    # some databases name the key column of id_region 'id_region' instead of 'id'
+    table = pd.DataFrame({'id_region': [9, 23], 'name': ['Germany', 'Basque']})
+
+    assert data_frame_utils.id_name_mapping(table, entity='region') == {9: 'Germany', 23: 'Basque'}
+
+
+def test_id_name_mapping_for_other_entity():
+    table = pd.DataFrame({'id_product': [411], 'name': ['Paper']})
+
+    assert data_frame_utils.id_name_mapping(table, entity='product') == {411: 'Paper'}
+
+
 def test_years():
     df = pd.DataFrame(
         {

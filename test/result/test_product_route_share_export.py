@@ -92,6 +92,12 @@ class TestRegionNameMap(unittest.TestCase):
         result = _region_name_map(df)
         assert result == {1: 'North', 2: 'South', 3: 'West'}
 
+    def test_region_name_map_with_id_region_key_column(self):
+        """Test a region table whose key column is named id_region (no KeyError 'id')."""
+        df = pd.DataFrame({'id_region': [23], 'name': ['Basque']})
+        result = _region_name_map(df)
+        assert result == {23: 'Basque'}
+
     def test_region_name_map_converts_to_int_and_str(self):
         """Test that id is converted to int and name to str."""
         df = pd.DataFrame({'id': ['1', '2'], 'name': [100, 200]})

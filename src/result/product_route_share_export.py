@@ -23,6 +23,7 @@ from result.iamc_mappings import (
     resolve_scenario_name,
 )
 from route_analysis.upstream_chain_builder import UpstreamChain, UpstreamChainBuilder
+from utils import data_frame_utils
 from utils.time_utils import create_time_span
 
 AMMONIA_PRODUCT_ID = 501
@@ -315,7 +316,7 @@ def _read_required_table(connection: sqlite3.Connection, table_name: str, databa
 def _region_name_map(region_df: pd.DataFrame | None) -> dict[int, str]:
     if region_df is None or region_df.empty:
         return {}
-    return {int(row['id']): str(row['name']) for _, row in region_df.iterrows()}
+    return data_frame_utils.id_name_mapping(region_df, entity='region')
 
 
 def _region_ids_for_export(tables: dict[str, pd.DataFrame], scenario_id: int) -> list[int]:

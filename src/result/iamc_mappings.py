@@ -7,6 +7,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from utils import data_frame_utils
+
 if TYPE_CHECKING:
     import pandas as pd
 
@@ -64,7 +66,8 @@ def region_name_to_iamc_code(region_name: str) -> str:
 def resolve_scenario_name(id_scenario: int, scenario_df: pd.DataFrame | None) -> str:
     """Resolve the human-readable scenario name, falling back to id_scenario's string form."""
     if scenario_df is not None and not scenario_df.empty:
-        matching_rows = scenario_df[scenario_df['id'] == id_scenario]
+        key = data_frame_utils.id_column(scenario_df, 'scenario')
+        matching_rows = scenario_df[scenario_df[key] == id_scenario]
         if not matching_rows.empty:
             return str(matching_rows.iloc[0]['name'])
 

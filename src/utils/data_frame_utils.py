@@ -6,6 +6,17 @@
 import pandas as pd
 
 
+def id_column(table, entity):
+    """Return the key column of an id_<entity> table: 'id' (standard) or 'id_<entity>' (used by some databases)."""
+    return 'id' if 'id' in table.columns else f'id_{entity}'
+
+
+def id_name_mapping(table, entity):
+    """Return {id: name} of an id_<entity> table (see id_column for the key column)."""
+    key = id_column(table, entity)
+    return {int(row[key]): str(row['name']) for _, row in table.iterrows()}
+
+
 def years(df):
     """
     Extract years from year columns of the data frame.
