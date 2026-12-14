@@ -66,15 +66,16 @@ class TestInstalledProcessCoverageMissingBranches:
     def test_capex_age_factor_is_zero_within_lifetime(self, installed_process):
         """Test: no repair costs are charged while the process is within its lifetime"""
         assert installed_process._capex_age_factor(0) == 0
-        assert installed_process._capex_age_factor(installed_process.lifetime_in_years) == 0
+        assert installed_process._capex_age_factor(installed_process.lifetime_in_years - 1) == 0
 
     def test_capex_age_factor_grows_linearly_beyond_lifetime(self, installed_process):
         """Test: repair costs rise linearly with life_extension_factor once the lifetime is exceeded"""
         lifetime = installed_process.lifetime_in_years
         factor = installed_process.life_extension_factor
 
-        assert installed_process._capex_age_factor(lifetime + 1) == pytest.approx(factor)
-        assert installed_process._capex_age_factor(lifetime + 10) == pytest.approx(factor * 10)
+        # age = lifetime is the first year past the lifetime (ages 0 .. lifetime - 1 are within it)
+        assert installed_process._capex_age_factor(lifetime) == pytest.approx(factor)
+        assert installed_process._capex_age_factor(lifetime + 9) == pytest.approx(factor * 10)
 
     def test_opex_age_factor_formula(self, installed_process):
         """Test: _opex_age_factor = 1 + age/10000"""

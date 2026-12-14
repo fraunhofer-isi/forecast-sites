@@ -90,6 +90,17 @@ class AbstractProcess(Entity, PartialImmutable):
     def life_extension_factor(self) -> float:
         return self._data_properties.life_extension_factor
 
+    def repair_cost_factor(self, age_in_years: float) -> float:
+        """
+        Return the yearly repair cost as a share of the capex: zero within the lifetime, rising linearly after it.
+
+        A plant built in year b runs within its lifetime in the years of age 0 .. lifetime - 1. The first year past the
+        lifetime (age = lifetime) already costs life_extension_factor x capex, the next one twice that, and so on.
+        """
+        if age_in_years < self.lifetime_in_years:
+            return 0
+        return self.life_extension_factor * (age_in_years - self.lifetime_in_years + 1)
+
     @property
     def used_carriers(self) -> list[Any]:
         carriers = self._input_carriers + self.output_carriers

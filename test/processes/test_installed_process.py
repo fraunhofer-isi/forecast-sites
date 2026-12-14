@@ -176,23 +176,29 @@ class TestCapexAgeFactor:
         result = sut._capex_age_factor(10)
         assert result == 0
 
-    def test_age_at_lifetime_returns_zero(self, sut):
+    def test_age_one_below_lifetime_returns_zero(self, sut):
         # sut fixture: lifetime=15, life_extension_factor=0.5
-        # age=15 == lifetime=15 → factor = 0 (boundary: age <= lifetime)
-        result = sut._capex_age_factor(15)
+        # age=14 is the last year within the lifetime (ages 0 .. 14) → factor = 0
+        result = sut._capex_age_factor(14)
         assert result == 0
+
+    def test_age_at_lifetime_is_first_repair_year(self, sut):
+        # sut fixture: lifetime=15, life_extension_factor=0.5
+        # age=15 is the first year past the lifetime → factor = 0.5 * (15-15+1) = 0.5
+        result = sut._capex_age_factor(15)
+        assert result == pytest.approx(0.5)
 
     def test_age_beyond_lifetime_returns_rising_factor(self, sut):
         # sut fixture: lifetime=15, life_extension_factor=0.5
-        # age=17 > lifetime=15, factor = 0.5 * (17-15) = 1.0
+        # age=17 > lifetime=15, factor = 0.5 * (17-15+1) = 1.5
         result = sut._capex_age_factor(17)
-        assert result == pytest.approx(1.0)
+        assert result == pytest.approx(1.5)
 
     def test_age_well_beyond_lifetime(self, sut):
         # sut fixture: lifetime=15, life_extension_factor=0.5
-        # age=25 > lifetime=15, factor = 0.5 * (25-15) = 5.0
+        # age=25 > lifetime=15, factor = 0.5 * (25-15+1) = 5.5
         result = sut._capex_age_factor(25)
-        assert result == pytest.approx(5.0)
+        assert result == pytest.approx(5.5)
 
 
 @patch(InstalledProcess._age, 12)

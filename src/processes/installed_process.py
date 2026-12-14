@@ -67,10 +67,8 @@ class InstalledProcess(Process):
         return super().annuity_on_investment_in_euro_per_process_count(year, interest_rate, simulation_options)
 
     def _capex_age_factor(self, age):
-        """Repair cost factor: zero within lifetime, rising linearly after."""
-        if age <= self.lifetime_in_years:
-            return 0
-        return self.life_extension_factor * (age - self.lifetime_in_years)
+        """Repair cost factor: zero within lifetime, rising linearly after (see AbstractProcess.repair_cost_factor)."""
+        return self.repair_cost_factor(age)
 
     @staticmethod
     def _planning_years(current_year, simulation_options):
