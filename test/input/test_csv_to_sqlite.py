@@ -451,3 +451,11 @@ def test_import_table_no_primary_key_when_no_id_columns(tmp_path):
     connection.execute('INSERT INTO metrics VALUES (3.5)')
     connection.commit()
     connection.close()
+
+
+def test_read_table_reads_utf8_csv_with_byte_order_mark(tmp_path):
+    (tmp_path / 'id_site.csv').write_bytes('\ufeffid,name\n1,Großbreitenbach – Łódź\n'.encode())
+
+    result = _read_table('id_site', tmp_path)
+
+    assert result.to_dict('records') == [{'id': 1, 'name': 'Großbreitenbach – Łódź'}]

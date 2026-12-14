@@ -13,16 +13,17 @@ from pathlib import Path
 
 import pandas as pd
 
-logger = logging.getLogger(__name__)
+from input.csv_encoding import csv_read_encoding
 
-CSV_ENCODING = 'latin-1'
+logger = logging.getLogger(__name__)
 
 
 class DatabaseReader:
     """Load and filter data from Excel and CSV sources."""
 
-    def __init__(self, excel_path: Path, csv_encoding: str = CSV_ENCODING):
+    def __init__(self, excel_path: Path, csv_encoding: str | None = None):
         self.excel_path = Path(excel_path)
+        # None: every CSV file is read as UTF-8 if it is valid UTF-8, otherwise as Latin-1 (see input.csv_encoding)
         self.csv_encoding = csv_encoding
 
     def load_sites_and_plants(self) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -54,7 +55,7 @@ class DatabaseReader:
         """Load existing company ID mappings from CSV."""
         companies = {}
         if path.exists():
-            with path.open(encoding=self.csv_encoding) as f:
+            with path.open(encoding=self.csv_encoding or csv_read_encoding(path)) as f:
                 for row in csv.DictReader(f):
                     companies[int(row['id'])] = row['name']
         return companies

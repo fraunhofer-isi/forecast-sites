@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from input.csv_encoding import csv_read_encoding
 from utils import logging_utils
 from utils.spell_checker import check
 
@@ -88,7 +89,7 @@ def _import_tables(table_names, source_directory, connection):
 
 def _read_table(table_name, source_directory):
     file_path = Path(source_directory).resolve() / f'{table_name}.csv'
-    df = pd.read_csv(file_path, encoding='latin-1')
+    df = pd.read_csv(file_path, encoding=csv_read_encoding(file_path))
     return df
 
 

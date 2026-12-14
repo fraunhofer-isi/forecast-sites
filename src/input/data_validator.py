@@ -14,15 +14,16 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from pathlib import Path
 
-logger = logging.getLogger(__name__)
+from input.csv_encoding import csv_read_encoding
 
-CSV_ENCODING = 'latin-1'
+logger = logging.getLogger(__name__)
 
 
 class DataValidator:
     """Validate generated data against process definitions."""
 
-    def __init__(self, csv_encoding: str = CSV_ENCODING):
+    def __init__(self, csv_encoding: str | None = None):
+        # None: every CSV file is read as UTF-8 if it is valid UTF-8, otherwise as Latin-1 (see input.csv_encoding)
         self.csv_encoding = csv_encoding
 
     def validate(self, out: Path, sites: list, sub_pus: list, sector_id: int, sector_name: str) -> None:
@@ -34,7 +35,7 @@ class DataValidator:
         id_processes = set()
         proc_path = out / 'id_process.csv'
         if proc_path.exists():
-            with proc_path.open(encoding=self.csv_encoding) as f:
+            with proc_path.open(encoding=self.csv_encoding or csv_read_encoding(proc_path)) as f:
                 for row in csv.DictReader(f):
                     id_processes.add(int(row['id']))
 

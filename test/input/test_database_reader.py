@@ -12,7 +12,8 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from input.database_reader import CSV_ENCODING, DatabaseReader
+from input.csv_encoding import CSV_WRITE_ENCODING
+from input.database_reader import DatabaseReader
 
 
 class TestDatabaseReader:
@@ -56,7 +57,7 @@ class TestDatabaseReader:
         """Test that DatabaseReader initializes with Excel file path."""
         reader = DatabaseReader(excel_file)
         assert reader.excel_path == excel_file
-        assert reader.csv_encoding == CSV_ENCODING
+        assert reader.csv_encoding is None  # detected per file
 
     def test_database_reader_custom_encoding(self, excel_file):
         """Test that DatabaseReader accepts custom encoding."""
@@ -112,7 +113,7 @@ class TestDatabaseReader:
             csv_path = Path(tmpdir) / 'companies.csv'
 
             # Create CSV file
-            with csv_path.open('w', encoding=CSV_ENCODING, newline='') as f:
+            with csv_path.open('w', encoding=CSV_WRITE_ENCODING, newline='') as f:
                 writer = csv.DictWriter(f, fieldnames=['id', 'name'])
                 writer.writeheader()
                 writer.writerow({'id': '1', 'name': 'Company A'})
@@ -127,6 +128,15 @@ class TestDatabaseReader:
                 assert len(companies) == 2
                 assert companies[1] == 'Company A'
                 assert companies[2] == 'Company B'
+
+    @pytest.mark.parametrize('encoding', ['utf-8', 'latin-1'])
+    def test_load_companies_detects_the_encoding(self, tmp_path, encoding):
+        csv_path = tmp_path / 'companies.csv'
+        csv_path.write_bytes('id,name\n1,Müller GmbH\n'.encode(encoding))
+
+        companies = DatabaseReader(tmp_path / 'sites.xlsx').load_companies(csv_path)
+
+        assert companies[1] == 'Müller GmbH'
 
     def test_load_companies_nonexistent_file(self):
         """Test loading companies when CSV doesn't exist."""
@@ -145,7 +155,7 @@ class TestDatabaseReader:
             csv_path = Path(tmpdir) / 'companies.csv'
 
             # Create empty CSV
-            with csv_path.open('w', encoding=CSV_ENCODING, newline='') as f:
+            with csv_path.open('w', encoding=CSV_WRITE_ENCODING, newline='') as f:
                 writer = csv.DictWriter(f, fieldnames=['id', 'name'])
                 writer.writeheader()
 

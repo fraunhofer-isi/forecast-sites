@@ -9,7 +9,8 @@ import csv
 import tempfile
 from pathlib import Path
 
-from input.data_validator import CSV_ENCODING, DataValidator
+from input.csv_encoding import CSV_WRITE_ENCODING
+from input.data_validator import DataValidator
 
 
 class TestDataValidator:
@@ -18,7 +19,7 @@ class TestDataValidator:
     def test_data_validator_initialization(self):
         """Test that DataValidator initializes with default encoding."""
         validator = DataValidator()
-        assert validator.csv_encoding == CSV_ENCODING
+        assert validator.csv_encoding is None  # detected per file
 
     def test_data_validator_custom_encoding(self):
         """Test that DataValidator accepts custom encoding."""
@@ -32,7 +33,7 @@ class TestDataValidator:
 
             # Create id_process.csv
             proc_file = out_path / 'id_process.csv'
-            with proc_file.open('w', encoding=CSV_ENCODING, newline='') as f:
+            with proc_file.open('w', encoding=CSV_WRITE_ENCODING, newline='') as f:
                 writer = csv.DictWriter(f, fieldnames=['id', 'name'])
                 writer.writeheader()
                 writer.writerow({'id': '1', 'name': 'Process1'})
@@ -52,7 +53,7 @@ class TestDataValidator:
 
             # Create id_process.csv with only process 1
             proc_file = out_path / 'id_process.csv'
-            with proc_file.open('w', encoding=CSV_ENCODING, newline='') as f:
+            with proc_file.open('w', encoding=CSV_WRITE_ENCODING, newline='') as f:
                 writer = csv.DictWriter(f, fieldnames=['id', 'name'])
                 writer.writeheader()
                 writer.writerow({'id': '1', 'name': 'Process1'})
@@ -82,7 +83,7 @@ class TestDataValidator:
             out_path = Path(tmpdir)
 
             proc_file = out_path / 'id_process.csv'
-            with proc_file.open('w', encoding=CSV_ENCODING, newline='') as f:
+            with proc_file.open('w', encoding=CSV_WRITE_ENCODING, newline='') as f:
                 writer = csv.DictWriter(f, fieldnames=['id', 'name'])
                 writer.writeheader()
 
@@ -99,7 +100,7 @@ class TestDataValidator:
             out_path = Path(tmpdir)
 
             proc_file = out_path / 'id_process.csv'
-            with proc_file.open('w', encoding=CSV_ENCODING, newline='') as f:
+            with proc_file.open('w', encoding=CSV_WRITE_ENCODING, newline='') as f:
                 writer = csv.DictWriter(f, fieldnames=['id', 'name'])
                 writer.writeheader()
                 writer.writerow({'id': '10', 'name': 'SectorProcess'})

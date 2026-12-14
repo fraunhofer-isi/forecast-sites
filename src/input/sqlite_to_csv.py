@@ -11,6 +11,8 @@ import csv
 import sqlite3
 from pathlib import Path
 
+from input.csv_encoding import CSV_WRITE_ENCODING
+
 SYSTEM_TABLE_PREFIX = 'sqlite_'
 FETCH_BATCH_SIZE = 5000
 
@@ -69,7 +71,7 @@ def _export_tables_as_csv(
         sql = f'SELECT * FROM "{table_name}"'
         cursor = connection.execute(sql)
         columns = [col[0] for col in cursor.description]
-        with output_path.open('w', newline='', encoding='utf-8') as csv_file:
+        with output_path.open('w', newline='', encoding=CSV_WRITE_ENCODING) as csv_file:
             writer = csv.writer(csv_file, delimiter=',')
             writer.writerow(columns)
             while True:
