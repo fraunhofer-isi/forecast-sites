@@ -17,7 +17,7 @@ from unittest import mock
 import pytest
 
 from carrier.carrier_unit import CarrierUnit
-from optimization.region_multi_period_optimization import RegionMultiPeriodOptimization
+from optimization.region_multi_period_optimization import RegionMultiPeriodOptimization, _SparseRow
 
 
 class TestRegionMultiPeriodOptimizationSimulationPeriods(unittest.TestCase):
@@ -836,6 +836,61 @@ class TestRegionMultiPeriodOptimizationSitePurchaseConstraints(unittest.TestCase
         assert len(rows) == 1
         _coeff, limit = rows[0]
         assert limit == 0.0
+
+
+class TestSparseConstraintMatrix:
+    """The constraint rows store only their coefficients; _build_constraints assembles them into a CSR matrix."""
+
+    def test_a_sparse_row_reads_like_a_dense_row_of_zeros(self):
+        row = _SparseRow()
+        row[3] += 2.5
+        row[3] += 1.0
+
+        assert row[0] == 0.0
+        assert row[3] == 3.5
+        assert dict(row) == {3: 3.5}
+
+    @staticmethod
+    def _optimization(rows_by_builder, total_variables=4):
+        opt = mock.MagicMock(spec=RegionMultiPeriodOptimization)
+        opt._build_constraints = RegionMultiPeriodOptimization._build_constraints.__get__(opt)
+        opt._simulation_periods = [2020]
+        opt._production_units = ['pu']
+        opt._total_variables = total_variables
+        for name in [
+            '_pu_production_constraints',
+            '_pu_carrier_constraints',
+            '_pu_capture_constraints',
+            '_pu_emission_constraints',
+            '_shared_pool_availability_constraints',
+            '_site_purchase_eligibility_constraints',
+            '_capacity_linking_constraints',
+            '_overall_emission_budget_constraint',
+        ]:
+            getattr(opt, name).return_value = rows_by_builder.get(name, [])
+        return opt
+
+    def test_the_matrix_equals_the_dense_rows(self):
+        first = _SparseRow({0: 1.0, 2: -3.0})
+        second = _SparseRow({3: 4.0, 1: 0.0})  # an explicit zero is not stored
+        opt = self._optimization(
+            {'_pu_production_constraints': [(first, 10.0)], '_capacity_linking_constraints': [(second, 0.0)]}
+        )
+
+        a, b = opt._build_constraints({})
+
+        assert a.shape == (2, 4)
+        assert a.toarray().tolist() == [[1.0, 0.0, -3.0, 0.0], [0.0, 0.0, 0.0, 4.0]]
+        assert a.nnz == 3
+        assert b.tolist() == [10.0, 0.0]
+
+    def test_without_constraints_the_matrix_has_no_rows(self):
+        opt = self._optimization({}, total_variables=5)
+
+        a, b = opt._build_constraints({})
+
+        assert a.shape == (0, 5)
+        assert b.shape == (0,)
 
 
 if __name__ == '__main__':

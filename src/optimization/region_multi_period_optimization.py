@@ -8,11 +8,24 @@ import math
 
 import numpy as np
 from scipy import optimize as scipy_optimize
+from scipy import sparse
 
 from carrier.carrier_unit import CarrierUnit
 from optimization.region_multi_period_optimization_result import RegionMultiPeriodOptimizationResult
 from processes.installed_process import InstalledProcess
 from utils.time_utils import create_time_span
+
+
+class _SparseRow(dict):
+    """
+    One constraint row that stores only the coefficients set on it; reads like a dense row of zeros.
+
+    A region LP has tens of thousands of variables, and each row touches only a few of them, so dense rows
+    (one float per variable) exhaust the memory long before the solver starts.
+    """
+
+    def __missing__(self, key):
+        return 0.0
 
 
 class RegionMultiPeriodOptimization:
@@ -274,10 +287,18 @@ class RegionMultiPeriodOptimization:
         rows += self._overall_emission_budget_constraint(simulation_options)
 
         if not rows:
-            return np.zeros((0, self._total_variables)), np.zeros(0)
+            return sparse.csr_matrix((0, self._total_variables)), np.zeros(0)
 
-        a = np.array([r[0] for r in rows])
-        b = np.array([r[1] for r in rows])
+        data, indices, indptr = [], [], [0]
+        for coefficients, _ in rows:
+            for index, value in coefficients.items():
+                if value != 0.0:
+                    indices.append(index)
+                    data.append(value)
+            indptr.append(len(indices))
+        a = sparse.csr_matrix((data, indices, indptr), shape=(len(rows), self._total_variables))
+        a.sort_indices()
+        b = np.array([r[1] for r in rows], dtype=float)
         return a, b
 
     def _pu_production_constraints(self, pu, period_index, year):
@@ -290,7 +311,7 @@ class RegionMultiPeriodOptimization:
                 capacity = 0
             else:
                 capacity = 10e40
-            c = [0.0] * self._total_variables
+            c = _SparseRow()
             c[self._exec_index(pu, period_index, pi)] = 1.0
             rows.append((c, capacity))
         return rows
@@ -300,7 +321,7 @@ class RegionMultiPeriodOptimization:
         for ci, carrier in enumerate(self._carriers):
             # minimum export
             min_export = self._minimum_export(pu, carrier, year, simulation_options)
-            c = [0.0] * self._total_variables
+            c = _SparseRow()
             for pi, po in enumerate(self._process_options_by_pu[pu]):
                 net = po.process.netto_produced_or_consumed_amount_per_process_count(year, carrier)
                 c[self._exec_index(pu, period_index, pi)] = -net
@@ -309,7 +330,7 @@ class RegionMultiPeriodOptimization:
 
             # maximum production
             max_prod = carrier.maximum_production_in_unit
-            c = [0.0] * self._total_variables
+            c = _SparseRow()
             for pi, po in enumerate(self._process_options_by_pu[pu]):
                 net = po.process.netto_produced_or_consumed_amount_per_process_count(year, carrier)
                 c[self._exec_index(pu, period_index, pi)] = net
@@ -318,13 +339,13 @@ class RegionMultiPeriodOptimization:
 
             # minimum use
             min_use = carrier.minimum_use_in_unit(year, simulation_options)
-            c = [0.0] * self._total_variables
+            c = _SparseRow()
             c[self._carrier_index(pu, period_index, ci)] = -1.0
             rows.append((c, -min_use))
         return rows
 
     def _pu_capture_constraints(self, pu, period_index, year):
-        c = [0.0] * self._total_variables
+        c = _SparseRow()
         for pi, po in enumerate(self._process_options_by_pu[pu]):
             process = po.process
             direct = max(process.emission.direct_emissions_in_t_co2_per_process_count(year), 0)
@@ -334,7 +355,7 @@ class RegionMultiPeriodOptimization:
 
     def _pu_emission_constraints(self, pu, period_index, year, simulation_options):
         emission_limit = simulation_options['emission_limit_in_t_co2']
-        c = [0.0] * self._total_variables
+        c = _SparseRow()
 
         for pi, po in enumerate(self._process_options_by_pu[pu]):
             c[self._exec_index(pu, period_index, pi)] = self._process_emission_coefficient(po.process, year, simulation_options)
@@ -363,7 +384,7 @@ class RegionMultiPeriodOptimization:
             pool = assignment['pool']
             carrier = assignment['carrier']
             availability = pool.carrier_availability(carrier, year)
-            c = [0.0] * self._total_variables
+            c = _SparseRow()
             for pu, ci in assignment['entries']:
                 c[self._carrier_index(pu, period_index, ci)] = 1.0
             rows.append((c, availability))
@@ -377,7 +398,7 @@ class RegionMultiPeriodOptimization:
             for ci, carrier in enumerate(self._carriers):
                 if site.can_purchase(carrier, year):
                     continue
-                c = [0.0] * self._total_variables
+                c = _SparseRow()
                 c[self._carrier_index(pu, period_index, ci)] = 1.0
                 rows.append((c, 0.0))
         return rows
@@ -391,12 +412,12 @@ class RegionMultiPeriodOptimization:
             lifetime = process.lifetime_in_years
             for period_index, year in enumerate(self._simulation_periods):
                 if process.tech_available_at_year > year:
-                    c = [0.0] * self._total_variables
+                    c = _SparseRow()
                     c[self._exec_index(pu, period_index, pi)] = 1.0
                     rows.append((c, 0.0))
                     continue
 
-                c = [0.0] * self._total_variables
+                c = _SparseRow()
                 c[self._exec_index(pu, period_index, pi)] = 1.0
                 for prior in range(period_index + 1):
                     prior_year = self._simulation_periods[prior]
@@ -410,7 +431,7 @@ class RegionMultiPeriodOptimization:
         if budget is None:
             return []
 
-        c = [0.0] * self._total_variables
+        c = _SparseRow()
         for period_index in range(self._num_periods):
             budget_years = self._budget_years_in_period(period_index, simulation_options)
             if not budget_years:
