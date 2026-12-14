@@ -12,6 +12,7 @@ from energy_carrier.energy_carrier_energy_demand import EnergyCarrierEnergyDeman
 from product.product import Product
 from result import aggregation, result_table_schema
 from result.visitor.tabular_visitor import TabularVisitor
+from utils import time_utils
 
 # Carrier results whose table name carries the carrier unit as a suffix, for example
 # 'purchased_amount_in_gj' versus 'purchased_amount_in_t'.
@@ -422,8 +423,9 @@ class CollectingResultVisitor(TabularVisitor):
         )
 
     def _collect_process_annuity_on_investment_in_euro(self, year, interest_rate, simulation_options):
+        years = self._model_years_of_result_year(year, simulation_options)
         process_annuity_on_investment_in_euro = self._sub_production_unit.annuity_on_investment_in_euro(
-            year, interest_rate, simulation_options
+            year, interest_rate, simulation_options, years
         )
         self._add_entry(
             self._absolute_results['process_annuity_on_investment_in_euro'],
@@ -431,14 +433,31 @@ class CollectingResultVisitor(TabularVisitor):
             process_annuity_on_investment_in_euro,
         )
 
+    @staticmethod
+    def _model_years_of_result_year(year, simulation_options):
+        """Return the model years a result year stands for: up to the next result year (year_increment for the last)."""
+        result_years = time_utils.create_time_span(
+            start_year=simulation_options['start_year'],
+            end_year=simulation_options['end_year'],
+            year_increment=simulation_options['year_increment'],
+        )
+        later_years = [result_year for result_year in result_years if result_year > year]
+        next_year = later_years[0] if later_years else year + simulation_options['year_increment']
+        return list(range(year, next_year))
+
     def _collect_process_annuity_on_investment_in_euro_per_count(
         self,
         year,
         interest_rate,
         simulation_options,
     ):
-        process_annuity_on_investment_in_euro_per_process_count = self._process.annuity_on_investment_in_euro_per_process_count(
-            year, interest_rate, simulation_options
+        # averaged over the model years of the result year like process_annuity_on_investment_in_euro, so that table is
+        # max_process_execution_count times this one
+        years = self._model_years_of_result_year(year, simulation_options)
+        process_annuity_on_investment_in_euro_per_process_count = (
+            self._sub_production_unit.annuity_on_investment_in_euro_per_process_count(
+                year, interest_rate, simulation_options, years
+            )
         )
         self._add_entry(
             self._specific_results['process_annuity_on_investment_in_euro_per_process_count'],

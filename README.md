@@ -167,7 +167,9 @@ Three consequences follow, so no separate "is future" flag is needed:
 - **Availability.** The unit counts as available exactly from its reinvestment year onwards
   (`year_of_last_reinvestment <= year`). Before that year it cannot be used.
 - **Annuity.** No annuity is charged before the reinvestment year, so a decision taken today does
-  not burden today's costs.
+  not burden today's costs. The annuity reported for a result year is the average over the model
+  years it stands for (up to the next result year): it counts only for the years from the
+  reinvestment on and within the depreciation period.
 - **New investment.** The investment is booked in the reinvestment year itself, on the installed
   capacity `max_process_execution_count`.
 

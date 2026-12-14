@@ -91,17 +91,42 @@ class SubProductionUnit(Entity):
 
         return cost_in_euro
 
-    def annuity_on_investment_in_euro(self, year, interest_rate, simulation_options):
-        if year < self.year_of_last_reinvestment:
+    def annuity_on_investment_in_euro(self, year, interest_rate, simulation_options, years=None):
+        """
+        Return the annuity on the investment in a year, or its average over the model years a result year stands for.
+
+        The annuity is charged on the installed capacity: max_process_execution_count times the annuity per process
+        count (see annuity_on_investment_in_euro_per_process_count for the averaging over years).
+        """
+        annuity_per_process_count = self.annuity_on_investment_in_euro_per_process_count(
+            year, interest_rate, simulation_options, years
+        )
+        return self.max_process_execution_count * annuity_per_process_count
+
+    def annuity_on_investment_in_euro_per_process_count(self, year, interest_rate, simulation_options, years=None):
+        """
+        Return the annuity per process count in a year, or its average over the model years a result year stands for.
+
+        Without years, the annuity of year is returned. With years (the model years of a result year, starting with
+        year), the annuity is averaged over them: it counts only for the years from the reinvestment on and within the
+        depreciation period, so a depreciation period ending inside the period reduces the value instead of being
+        reported for the whole period.
+        """
+        years = [year] if years is None else list(years)
+        active_years = [model_year for model_year in years if model_year >= self.year_of_last_reinvestment]
+        if not active_years:
             return 0
 
         annuity_per_process_count = self.installed_process.annuity_on_investment_in_euro_per_process_count(
-            year,
+            active_years[0],
             interest_rate,
             simulation_options,
         )
-        annuity_in_euro = self.max_process_execution_count * annuity_per_process_count
-        return annuity_in_euro
+        depreciation_period = self.installed_process.depreciation_period
+        paying_years = [
+            model_year for model_year in active_years if model_year - self.year_of_last_reinvestment < depreciation_period
+        ]
+        return annuity_per_process_count * len(paying_years) / len(years)
 
     def opex_in_euro(self, year, simulation_options):
         opex_per_process_count = self.installed_process.opex_in_euro_per_process_count(year, simulation_options)

@@ -116,7 +116,9 @@ Accepted consequence: with the shipped defaults (`rolling_planning_horizon_in_ye
 from two years of margin. `start_year_capex_factor` is a separate penalty that applies to the start
 year only. Both are intended calibration, not defects.
 
-There is no annuity correction anywhere, and none is wanted.
+There is no annuity correction in any objective function, and none is wanted. The annuity in the result
+tables (`SubProductionUnit.annuity_on_investment_in_euro`) is only reported: averaged over the model years of a
+result year, counting the years from the reinvestment on and within the depreciation period.
 
 ## The investment funding input
 

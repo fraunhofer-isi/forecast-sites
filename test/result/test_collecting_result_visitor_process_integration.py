@@ -21,7 +21,7 @@ class TestCollectProcessResultsFlow(unittest.TestCase):
 
     def setUp(self):
         """Set up visitor with mocked storage methods to bypass DataFrame issues."""
-        self.visitor = CollectingResultVisitor({'start_year': 2020})
+        self.visitor = CollectingResultVisitor({'start_year': 2020, 'end_year': 2030, 'year_increment': 5})
         self.visitor._co2_cost_in_euro_per_t_co2 = 50.0
         self.visitor._interest_rate = 0.05
 
@@ -114,16 +114,39 @@ class TestCollectProcessResultsFlow(unittest.TestCase):
     @mock.patch.object(CollectingResultVisitor, '_add_entry')
     def test_collect_process_annuity(self, mock_add):
         """Lines 478-486: collects annuity on investment."""
-        self.visitor._collect_process_annuity_on_investment_in_euro(2020, 0.05, {'start_year': 2020})
+        self.visitor._collect_process_annuity_on_investment_in_euro(
+            2020, 0.05, {'start_year': 2020, 'end_year': 2030, 'year_increment': 5}
+        )
 
         mock_add.assert_called_once()
 
     @mock.patch.object(CollectingResultVisitor, '_add_entry')
-    def test_collect_process_annuity_per_count(self, mock_add):
-        """Lines 488-501: collects annuity per process count."""
-        self.visitor._collect_process_annuity_on_investment_in_euro_per_count(2020, 0.05, {'start_year': 2020})
+    def test_collect_process_annuity_passes_the_model_years_of_the_result_year(self, mock_add):
+        """The annuity of a result year is averaged over the model years up to the next result year."""
+        options = {'start_year': 2020, 'end_year': 2032, 'year_increment': 5}  # result years 2020, 2025, 2030, 2032
+        self.visitor._sub_production_unit.annuity_on_investment_in_euro.return_value = 1.0
+
+        self.visitor._collect_process_annuity_on_investment_in_euro(2030, 0.05, options)
 
         mock_add.assert_called_once()
+        self.visitor._sub_production_unit.annuity_on_investment_in_euro.assert_called_once_with(2030, 0.05, options, [2030, 2031])
+
+    def test_model_years_of_the_last_result_year_span_one_year_increment(self):
+        options = {'start_year': 2020, 'end_year': 2030, 'year_increment': 5}
+
+        assert CollectingResultVisitor._model_years_of_result_year(2030, options) == [2030, 2031, 2032, 2033, 2034]
+
+    @mock.patch.object(CollectingResultVisitor, '_add_entry')
+    def test_collect_process_annuity_per_count_passes_the_model_years_of_the_result_year(self, mock_add):
+        """The annuity per count is averaged like the absolute annuity, so the absolute one is max count times it."""
+        options = {'start_year': 2020, 'end_year': 2032, 'year_increment': 5}  # result years 2020, 2025, 2030, 2032
+        spu = self.visitor._sub_production_unit
+        spu.annuity_on_investment_in_euro_per_process_count.return_value = 1.0
+
+        self.visitor._collect_process_annuity_on_investment_in_euro_per_count(2030, 0.05, options)
+
+        mock_add.assert_called_once()
+        spu.annuity_on_investment_in_euro_per_process_count.assert_called_once_with(2030, 0.05, options, [2030, 2031])
 
     @mock.patch.object(CollectingResultVisitor, '_add_energy_carrier_entry')
     def test_collect_energy_carrier_production_emission(self, mock_add):

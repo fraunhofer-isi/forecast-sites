@@ -27,6 +27,7 @@ def sut():
         year_of_last_reinvestment,
     )
     sub_production_unit.installed_process = Mock()
+    sub_production_unit.installed_process.depreciation_period = 20
     return sub_production_unit
 
 
@@ -103,11 +104,55 @@ def test_production_cost_in_euro(sut):
 
 
 def test_annuity_on_investment_in_euro(sut):
-    sut.installed_process = Mock()
     sut.installed_process.annuity_on_investment_in_euro_per_process_count = Mock(20)
     sut.max_process_execution_count = 10
     result = sut.annuity_on_investment_in_euro(2020, 0.05, 'mocked_simulation_options')
     assert result == 200
+
+
+@pytest.mark.parametrize(
+    ('years', 'expected_share'),
+    [
+        ([2025, 2026, 2027, 2028, 2029], 1.0),  # within the depreciation period (built 2020, 20 years)
+        ([2037, 2038, 2039, 2040, 2041], 3 / 5),  # depreciation ends after 2039
+        ([2040, 2041, 2042, 2043, 2044], 0.0),
+    ],
+)
+def test_annuity_is_averaged_over_the_model_years_of_a_result_year(sut, years, expected_share):
+    """A depreciation period ending inside the years of a result year reduces the annuity to the paying years."""
+    sut.installed_process.annuity_on_investment_in_euro_per_process_count = Mock(20)
+    sut.max_process_execution_count = 10
+
+    result = sut.annuity_on_investment_in_euro(years[0], 0.05, 'mocked_simulation_options', years)
+
+    assert result == pytest.approx(200 * expected_share)
+
+
+@pytest.mark.parametrize('years', [None, [2025, 2026, 2027, 2028, 2029], [2027, 2028, 2029]])
+def test_annuity_is_max_count_times_the_annuity_per_count(sut, years):
+    """Both result tables are averaged the same way: absolute = max_process_execution_count x per count."""
+    sut.installed_process.annuity_on_investment_in_euro_per_process_count = Mock(return_value=20)
+    sut.installed_process.depreciation_period = 4
+    sut.year_of_last_reinvestment = 2024
+    first = 2025 if years is None else years[0]
+
+    absolute = sut.annuity_on_investment_in_euro(first, 0.05, 'mocked_simulation_options', years)
+    per_count = sut.annuity_on_investment_in_euro_per_process_count(first, 0.05, 'mocked_simulation_options', years)
+
+    assert absolute == pytest.approx(sut.max_process_execution_count * per_count)
+
+
+def test_annuity_counts_only_the_years_from_the_reinvestment_on(sut):
+    """A reinvestment inside the years of a result year: the annuity of the reinvestment year for the years after it."""
+    annuity_per_count = Mock(20)
+    sut.installed_process.annuity_on_investment_in_euro_per_process_count = annuity_per_count
+    sut.max_process_execution_count = 10
+    sut.year_of_last_reinvestment = 2027
+
+    result = sut.annuity_on_investment_in_euro(2025, 0.05, 'mocked_simulation_options', [2025, 2026, 2027, 2028, 2029])
+
+    assert result == pytest.approx(200 * 3 / 5)
+    annuity_per_count.assert_called_once_with(2027, 0.05, 'mocked_simulation_options')
 
 
 def test_annuity_on_investment_in_euro_before_reinvestment_year_is_zero(sut):
