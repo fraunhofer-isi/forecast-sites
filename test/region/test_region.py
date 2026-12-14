@@ -498,4 +498,5 @@ def test_replay_cached_multi_period_result(monkeypatch, sut):
 
     assert calls['applied'] is True
     assert calls['year'] == 2030
-    assert pu1.removed_year == 2030
+    # an idle vintage must survive the replay: the cached trajectory may use it again later
+    assert not hasattr(pu1, 'removed_year')

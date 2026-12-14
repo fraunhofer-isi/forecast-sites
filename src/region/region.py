@@ -162,7 +162,7 @@ class Region(Entity):
 
         production_units = self._collect_production_units()
         for production_unit in production_units:
-            production_unit._remove_inactive_sub_production_units(year)
+            # No inactivity-based cleanup in REGION_MULTI_PERIOD (see _replay_cached_result)
             production_unit._process_option_mapping = production_unit._process_option_to_sub_production_unit_mapping()
 
         optimization = RegionMultiPeriodOptimization(year, self, production_units, context)
@@ -178,7 +178,10 @@ class Region(Entity):
     def _replay_cached_result(self, year, context):
         production_units = self._cached_production_units
         for production_unit in production_units:
-            production_unit._remove_inactive_sub_production_units(year)
+            # No inactivity-based cleanup here: the cached result is one perfect-foresight solve over the whole
+            # horizon that already fixes the execution of every vintage in every period. A vintage that is idle for
+            # several periods and used again later (e.g. a zero-capex feedstock module) must not be removed before
+            # that later period is applied.
             production_unit._process_option_mapping = production_unit._process_option_to_sub_production_unit_mapping()
         RegionResultApplier().apply_for_year(
             year,
