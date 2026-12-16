@@ -4,6 +4,16 @@
 
 # FORECAST-Sites - A technology diffusion model to simulate industry transformation scenarios with high spatial resolution for energy-intensive industry branches
 
+> **Transience branch.** This branch was created for the Horizon Europe project
+> [Transience](https://www.transience.eu/) (grant agreement No. 101137606). In addition to the model, it contains the
+> Transience 8-sector input database (`resources/input/combined_transience_8sector`), [IAMC result exports](#iamc-tables)
+> and the [scripts that couple the model](#coupling-with-other-models) with OPEN-PROM, REMIND-MFA and EU-MFA.
+>
+> **The input database may only be used for work within the Transience project.** It is not open data and is not
+> covered by the AGPL licence of the code; see
+> [LICENSES/LicenseRef-Transience-Data.txt](LICENSES/LicenseRef-Transience-Data.txt). The model code itself remains
+> open source under AGPL-3.0-or-later. For the general open-source version, use the `main` branch.
+
 This repository contains the complete model code of the `FORECAST-Sites` modelling approach for technology diffusion
 scenarios for energy-intensive industries.
 The provided model framework is related to the following publication in the journal Scientific Reports:
@@ -24,12 +34,13 @@ industry branches.
 5. [Configuration](#configuration)
 6. [Visualization](#visualization)
 7. [Output files for energy system modellers](#output-files-for-energy-system-modellers)
-8. [Contributing](#contributing)
-9. [Badges](#badges)
-10. [Architecture](#architecture)
-11. [Contact](#contact)
-12. [Licenses](#licenses)
-13. [Notes](#notes)
+8. [Coupling with other models](#coupling-with-other-models)
+9. [Contributing](#contributing)
+10. [Badges](#badges)
+11. [Architecture](#architecture)
+12. [Contact](#contact)
+13. [Licenses](#licenses)
+14. [Notes](#notes)
 
 ## Introduction
 
@@ -264,6 +275,84 @@ For most coupling to external energy system models, **net demand is the right st
 | `sector_captured_emission_in_t_co2` | region, sector | Captured CO2 by sector |
 
 Every table listed above also exists as an `.xlsx` file of the same name.
+
+### IAMC tables
+
+After every scenario the run also writes tables in IAMC format (columns `model, scenario, region, variable,
+unit` and one column per year; regions as ISO codes). They go to `output.sqlite` and to an Excel file of the same
+name.
+
+**`industry_iamc`: per country, following the IAMC template of the OPEN-PROM team.** All variables of all regions
+of the run are written, also with the value zero (a region that is missing has no production units in the
+database, or was not run).
+
+| Variable | Unit | Content |
+|---|---|---|
+| `Final Energy\|Industry\|<sector>\|<energy form>` | EJ/yr | Purchased energy used as energy |
+| `Final Energy\|Industry\|<sector>\|<product>\|<energy form>` | EJ/yr | the same per product |
+| `Final Energy\|Industry\|<sector>\|<product>\|<route>\|<energy form>` | EJ/yr | the same per technology route |
+| `Final Energy\|Non-Energy Use\|…` | EJ/yr | Purchased energy used as feedstock, same three levels |
+| `Emissions\|CO2\|Energy\|Demand\|Industry\|<sector>` | Mt CO2/yr | Energy-related direct emissions minus their captured part |
+| `Emissions\|CO2\|Industrial Processes\|<sector>` | Mt CO2/yr | Process emissions minus their captured part |
+| `Carbon Capture\|Energy\|Demand\|Industry\|<sector>`, `Carbon Capture\|Industrial Processes\|<sector>` | Mt CO2/yr | Captured CO2 |
+| `Emissions\|CO2\|Industry\|<sector>\|Carbon Balance` | Mt CO2/yr | Direct − captured − renewably bound + downstream emissions |
+| `Production\|<sector>\|<product>` | Mt/yr | Production |
+
+- **Net purchases are the basis.** Final Energy and Non-Energy Use together are the purchased amount of each energy
+  carrier; each level adds up to the level above. The split is a label of the process that first consumes a purchase.
+  Exceptions to the process data: the coal of the blast furnace (reducing agent) is reported as Final Energy of steel;
+  natural gas of the ammonia steam methane reformer is feedstock in the database (85 %, as in the process variant
+  with CCS), with its CO2 as process emission.
+- **Sectors, products and energy forms** are those of the template: Iron and Steel, Non Metallic Minerals (products
+  Cement, Lime, Glass), Chemicals & Petrochemicals (High-Value Chemicals, Ammonia, Methanol), Paper and Pulp (Pulp,
+  Paper); energy forms of OPEN-PROM. Lime, glass and the route names are project-specific levels. Deviations and
+  definitions are listed on the sheet `notes` of `industry_iamc.xlsx`; the names are set in
+  [industry_iamc_mapping.py](src/result/industry_iamc/industry_iamc_mapping.py).
+- **Route `Fuel of sold co-products`** holds the fuel behind carriers a unit sells (hydrogen, derived gases, steam),
+  so that routes add up to the product.
+
+**`<sector>_…`: further detail per country, sector and route** (steel, cement, lime, glass, paper, olefins,
+ammonia_methanol):
+
+| Table | Content |
+|---|---|
+| `<sector>_production` | Production by route (Mt/yr) |
+| `<sector>_route_share_by_region_in_percent` | Share of each route in its product |
+| `<sector>_investments` | Investment by route (million EUR/yr) |
+| `<sector>_production_cost`, `…_production_cost_breakdown`, `…_production_cost_breakdown_by_technology` | Production cost (EUR/t) and its components |
+| `<sector>_sold_co_products` | Energy carriers the routes sell, e.g. blast furnace gas (PJ/yr) |
+
+The routes of a sector are defined in its `SectorConfig` (e.g. [lime_technology.py](src/result/lime_iamc/lime_technology.py);
+all sectors in [configured_sectors.py](src/result/sector_iamc/configured_sectors.py)). The energy of a route is
+traced along the supply chain of the unit, so that the routes add up to the purchases of the sector:
+
+- fuel bought by a helper process (e.g. a heat module of a kiln) belongs to the route process that uses its output;
+- a capacity process coupled to feedstock modules by a link by-product (e.g. a cracker furnace) belongs to the
+  routes of its modules, with their share;
+- a route whose product is made from a carrier pool (olefins, MtO) follows the suppliers of that pool;
+- the fuel behind a co-product that leaves the unit (sold carrier) is not part of the routes; the co-product is
+  reported in `<sector>_sold_co_products` and the fuel in the route `Fuel of sold co-products`.
+
+## Coupling with other models
+
+The Transience branch couples input datasets to results of other models of the project. The script writes a
+coupled **copy** of a CSV dataset; the input is never changed:
+
+```
+python scripts/couple.py openprom-prices --input resources/input/combined_transience_8sector \
+    --output resources/input/transience_openprom --base-scenario 1 --target-scenario 2
+python scripts/couple.py steel-eumfa  --input ... --output ... --years 2025 2040 2050
+python scripts/couple.py steel-remind --input ... --output ... --years 2025 2040 2050
+```
+
+| Command | Model | Effect |
+|---|---|---|
+| `openprom-prices` | OPEN-PROM | New scenario with the relative price development of OPEN-PROM (average over its industry sectors) for every carrier with an OPEN-PROM price; optional `--biomass-availability` |
+| `steel-eumfa` | EU-MFA | Interim and end-year steel mandates of EU27+UK = start-year mandates × EU-MFA growth |
+| `steel-remind` | REMIND-MFA | Steel mandates of EU27+UK = REMIND-MFA EUR production, distributed by capacity |
+
+The results of the other models are not part of the repository. `resources/model_results` holds empty
+placeholder files with the expected format; see [resources/model_results/README.md](resources/model_results/README.md).
 
 ## Contributing
 
