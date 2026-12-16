@@ -15,6 +15,7 @@ from mesa_wrapper.mesa_server import MesaServer
 from region.region_factory import RegionFactory
 from result.ammonia_methanol_iamc.ammonia_methanol_iamc_exporter import export_ammonia_methanol_iamc
 from result.collecting_result_visitor import CollectingResultVisitor
+from result.industry_iamc.industry_iamc_exporter import export_industry_iamc
 from result.product_route_share_export import export_product_route_shares
 from result.sector_iamc.configured_sectors import export_configured_sectors_iamc
 from result.shape_file_visitor import ShapeFileVisitor
@@ -89,6 +90,7 @@ def _simulate_scenario(
     # Sector IAMC exports; each one returns without output if the database has no data of its sector.
     export_configured_sectors_iamc(id_scenario, simulation_options)
     export_ammonia_methanol_iamc(id_scenario, simulation_options)
+    export_industry_iamc(id_scenario, simulation_options)
 
 
 if __name__ == '__main__':
