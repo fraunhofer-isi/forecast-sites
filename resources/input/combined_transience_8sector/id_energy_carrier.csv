@@ -1,0 +1,127 @@
+id,name
+1,Electricity
+2,Light fuel oil
+3,Hard coal
+4,Coke
+5,Lignite
+6,Natural gas
+7,Petroleum coke
+8,Heavy fuel oil
+9,Derived gases
+10,Stack gas
+11,Waste non-RES (low quality)
+12,Biomass solid
+13,District heating
+14,Solar energy
+15,Ambient heat
+16,Pellets
+17,Logs/Chips
+18,Plant oil
+19,Biogas
+20,Waste RES
+21,Geothermal
+22,Ambient heat ground
+23,Ambient heat air
+24,Other RES
+25,Biofuels liquid
+26,Hydrogen
+27,Methane RES
+28,Hazardous waste
+31,Steam low <150 °C
+32,"Steam mid >150, <200 °C"
+33,Steam high >200 °C
+41,Heat <100 °C
+42,Heat 100-200 °C
+43,Heat 200-500 °C
+44,Heat 500-1000 °C
+45,Heat >1000 °C
+46,Heat cold >0 °C
+51,Naphtha
+52,Ethanol
+54,Methanol
+64,Syngas
+65,Carbon monoxide
+70,Waste non-RES (high quality)
+1026,Renewable H2
+1054,Renewable methanol
+1056,Renewable ammonia
+1065,Renewable CO
+1101,Coke oven heat
+1201,Sintering furnace heat
+1301,Pellet furnace heat
+1400,Heating forming
+1500,Heating annealing
+9101,Ethane
+11101,BF wind
+11201,Reducing agent
+21101,Preheater heat
+22101,Calcinator conv. heat
+23001,Rotary kiln heat
+26100,Lime shaft heat
+26101,Unnamed carrier 26101 (undeclared in source id energy carrier.csv)
+26200,Lime oxyfuel heat
+26201,Unnamed carrier 26201 (undeclared in source id energy carrier.csv)
+26300,Rotary kiln heat (id 26300)
+26310,Lime rotary heat AF
+26320,Lime rotary heat non AF
+26400,Lime Leilac heat
+30011,Fuel proxy flex CHP
+30021,Fuel proxy flex boiler fuel
+30031,Fuel proxy flex boiler fuel + elec
+41001,Process heat glass fixed
+41002,Process heat glass flex
+60101,Fuel proxy waste incineration support
+221011,Calcinator MF heat
+221012,Calcinator MF + elec heat
+230011,Rotary kiln AF heat
+230012,Rotary kiln non-af heat
+240011,Oxyfuel rotary kiln AF heat
+240012,Oxyfuel rotary kiln non-af heat
+240014,Light naphtha
+240015,Heavy naphtha
+240016,LPG
+240017,Naphtha
+240018,Fossil oil
+240019,Ammonia
+240020,Olefins
+240021,Aromatics
+240022,Jet fuel
+240023,Gasoline
+240024,HVR
+240025,Lubricants
+240026,Reformate
+240027,Maize
+240028,UCO
+240029,Lignin
+240030,Carbon black
+240031,FT wax/syncrude
+240032,Renewable diesel
+240033,Renewable heavy fuel oil
+240034,Renewable derived gases
+240035,Renewable light naphtha
+240036,Renewable heavy naphtha
+240037,Renewable LPG
+240038,Renewable naphtha
+240039,Bioethanol
+240040,Renewable petrol coke
+240041,Renewable oil
+240042,Renewable olefins
+240043,Renewable aromatics
+240044,Renewable jet fuel
+240045,Renewable gasoline
+240046,Renewable bitumen
+240047,Renewable lubricants
+240048,Renewable reformate
+240049,Renewable syngas
+240050,Renewable FT wax/syncrude
+240051,Renewable bio-oil
+240052,Renewable bio-crude
+240053,"Renewable bio-asphaltene (HTL, ring-fenced)"
+240054,Electricity low cost
+240055,Electricity medium cost
+240056,Refinery heat module 100-300 °C
+240057,Refinery heat module 500-1000 °C
+11301,Flue gas CO2 capturable
+73300,Fuel-fired heat
+90010,Lignin char
+90011,Biochar

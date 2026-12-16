@@ -1,0 +1,487 @@
+id,name
+2001,CCS 16% waste heat use
+2210,Calciner leilac
+2211,Multi fuel burner calcinator
+2212,Multi fuel burner calcinator + electric
+2220,Cyclone calciner
+2230,Calciner leilac electric
+2310,Rotary kiln (dry)
+2311,Multi fuel burner rotary kiln
+2321,Rotary kiln (wet)
+2330,Rotary kiln electric
+2340,"Rotary kiln (long, stand alone, oxyfuel)"
+2500,Cement classic
+2510,Cement low carbon 50
+2610,Lime shaft kiln
+2620,Lime PFRK
+2621,Lime oxyfuel PFRK
+2630,Lime rotary kiln
+2640,Lime Leilac flex
+2641,Lime Leilac electric
+2710,Lime hydration
+3001,Flex CHP fuels
+3002,Flex boiler fuels
+3003,Flex boiler fuels + elec
+3011,CHP
+3012,Hydrogen boiler
+3013,Electrode boiler
+3014,NG boiler
+3015,Biomass boiler
+3021,Heat pump RT -> <150 °C
+3022,Heat pump RT -> 150-200 °C
+3023,Heat pump <150 °C -> 150-200 °C
+3024,Heat pump 150-200 °C -> >200 °C
+3031,Steam high-to-mid
+3032,Steam mid-to-low
+3040,Pulp paper CCS
+3110,Mechanical pulp
+3120,Chemical pulp
+3130,Recycled pulp
+3210,Boards and packaging
+3220,Graphic paper
+3230,Tissue paper
+4110,Regenerative flat glass
+4120,Regenerative container glass
+4130,Regenerative special and other glass
+4210,Hybrid flat glass
+4220,Hybrid container glass
+4230,Hybrid special and other glass
+4310,Electric flat glass
+4320,Electric container glass
+4330,Electric special and other glass
+4420,Recuperative container glass
+4510,All oxygen flat glass
+4520,All oxygen container glass
+5040,Ammonia cracking (chemicals)
+5120,SMR
+5130,SMR pre CCS
+5140,Biomass gasification
+5150,Biomass gasification CCS
+5160,Alkaline water electrolyser (chemicals)
+5170,Renewable H2
+5210,Haber-Bosch
+5344,Biomass hydrothermal liquefaction
+5410,Methanol synthesis (chemicals)
+5411,Methanol synthesis feedstock module (chemicals)
+5412,Sustainable methanol synthesis feedstock module (chemicals)
+5421,Gasif.MeOH synthesis (chemicals)
+5422,Gasif.MeOH synthesis2 (chemicals)
+5430,Renewable methanol (chemicals)
+5440,Methanol SMR
+5460,Methanol energy carrier to methanol product
+5461,Renewable methanol energy carrier to methanol product
+5510,Waste gasification methanol synthesis (chemicals)
+5520,Biomass gasification to producer gas (chemicals)
+5710,ATR (chemicals)
+6015,Waste non-RES: high quality to low quality (downgrade)
+22111,Fuel oil proxy calcinator MF
+22112,Petrol coke proxy calcinator MF
+22113,NG proxy calcinator MF
+22114,Waste non-RES proxy calcinator MF
+22115,Hydrogen proxy calcinator MF
+22116,Biomass proxy calcinator MF
+22118,Lignite proxy calcinator MF
+22119,Hard coal proxy calcinator MF
+22121,Fuel oil proxy calcinator MF + elec
+22122,Petrol coke proxy calcinator MF + elec
+22123,NG proxy calcinator MF + elec
+22124,Waste non-RES proxy calcinator MF + elec
+22125,Hydrogen proxy calcinator MF + elec
+22126,Biomass proxy calcinator MF + elec
+22127,Electricity proxy calcinator MF + elec
+22128,Lignite proxy calcinator MF + elec
+22129,Hard coal proxy calcinator MF + elec
+23111,Fuel oil proxy rotary kiln AF
+23112,Petrol coke proxy rotary kiln AF
+23113,NG proxy rotary kiln AF
+23114,Waste non-RES proxy rotary kiln AF
+23115,Hydrogen proxy rotary kiln AF
+23116,Biomass proxy rotary kiln AF
+23118,"Lignite proxy rotary kiln AF (unused dup, id 23118)"
+23119,"Lignite proxy rotary kiln AF (unused dup, id 23119)"
+23121,Fuel oil proxy rotary kiln non-af
+23122,Petrol coke proxy rotary kiln non-af
+23123,NG proxy rotary kiln non-af
+23125,Hydrogen proxy rotary kiln non-af
+23128,Lignite proxy rotary kiln non-af
+23129,Hard coal proxy rotary kiln non-af
+23411,Fuel oil proxy oxyfuel rotary kiln AF
+23412,Petrol coke proxy oxyfuel rotary kiln AF
+23413,NG proxy oxyfuel rotary kiln AF
+23414,Waste non-RES proxy oxyfuel rotary kiln AF
+23416,Biomass proxy oxyfuel rotary kiln AF
+23418,Lignite proxy oxyfuel rotary kiln AF
+23419,Hard coal proxy oxyfuel rotary kiln AF
+23421,Fuel oil proxy oxyfuel rotary kiln non-af
+23422,Petrol coke proxy oxyfuel rotary kiln non-af
+23423,NG proxy oxyfuel rotary kiln non-af
+23428,Lignite proxy oxyfuel rotary kiln non-af
+23429,Hard coal proxy oxyfuel rotary kiln non-af
+26110,Hydrogen proxy lime shaft heat
+26111,Electricity proxy lime shaft heat
+26112,Hard coal proxy lime shaft heat
+26113,Coke proxy lime shaft heat
+26114,Lignite proxy lime shaft heat
+26115,Natural gas proxy lime shaft heat
+26119,Biomass proxy lime shaft heat
+26210,Hydrogen proxy lime oxyfuel heat
+26212,Hard coal proxy lime oxyfuel heat
+26213,Coke proxy lime oxyfuel heat
+26214,Lignite proxy lime oxyfuel heat
+26215,Natural gas proxy lime oxyfuel heat
+26219,Biomass proxy lime oxyfuel heat
+26300,Lime rotary kiln heat combiner
+26310,Hydrogen proxy lime rotary heat AF
+26311,Electricity proxy lime rotary heat AF
+26312,Hard coal proxy lime rotary heat AF
+26313,Coke proxy lime rotary heat AF
+26314,Lignite proxy lime rotary heat AF
+26315,Natural gas proxy lime rotary heat AF
+26316,Petroleum coke proxy lime rotary heat AF
+26317,Heavy fuel-oil proxy lime rotary heat AF
+26318,Waste non-RES proxy lime rotary heat AF
+26319,Biomass proxy lime rotary heat AF
+26320,Hydrogen proxy lime rotary heat non AF
+26322,Hard coal proxy lime rotary heat non AF
+26324,Lignite proxy lime rotary heat non AF
+26325,Natural gas proxy lime rotary heat non AF
+26326,Petroleum coke proxy lime rotary heat non AF
+26327,Heavy fuel-oil proxy lime rotary heat non AF
+26329,Biomass proxy lime rotary heat non AF
+26410,Hydrogen proxy lime Leilac heat
+26411,Electricity proxy lime Leilac heat
+26415,Natural gas proxy lime Leilac heat
+26419,Biomass proxy lime Leilac heat
+30011,Flex CHP fuels NG
+30012,Flex CHP fuel biomass
+30013,Flex CHP fuels H2
+30021,Flex boiler fuels NG
+30022,Flex boiler fuels biomass
+30023,Flex boiler fuels H2
+30031,Flex boiler fuels + elec NG
+30032,Flex boiler fuels + elec biomass
+30033,Flex boiler fuels + elec H2
+30034,Flex boiler fuels + elec elec
+53217,Ethane steam cracker
+53218,Gas steam cracker (LPG/ethane flexible)
+58600,Aromatics product
+411100,NG burner min fuel
+411101,NG burner flex
+411111,Electrode flex
+411200,Hydrogen burner min fuel
+411201,Hydrogen burner flex
+411202,Waste incineration
+411203,Waste incineration CHP
+411204,MtF
+411205,Land transport fuel product
+411206,Gasoline as land transport fuel
+411207,Methanol as navigation fuel
+411208,Heavy fuel oil as navigation fuel
+411209,Aviation fuel product
+411210,Navigation fuel product
+411211,Gasoline as navigation fuel
+411212,Fischer-Tropsch synthesis
+411213,Kerosene as navigation fuel
+411214,Biomass pyrolysis to coal
+411215,MtF 2
+411216,Crude oil catalytic cracking
+411217,Crude oil catalytic cracking feedstock module
+411218,Crude oil catalytic cracking feedstock module2
+411219,Methane pyrolysis (thermal-assisted moving-bed pyrolysis reactor) TRL 4
+411220,Refinery heat module 500-1000 °C derived gases renewable
+411223,CHP (refinery)
+411224,Gas boiler
+411225,Heat pump
+411226,Steam boiler wood
+411227,CHP2
+411228,Electrical gas boiler
+411229,MtF feedstock module
+411230,Renewable MtF feedstock module
+411231,Fischer-Tropsch synthesis feedstock module
+411232,Renewable Fischer-Tropsch synthesis feedstock module
+411248,MtF 2 feedstock module
+411249,Renewable MtF 2 feedstock module
+411250,LPG to derived gases conversion
+411251,Renewable LPG to renewable derived gases conversion
+411252,Renewable CO2 storage
+411253,H2 as DG
+411254,DAC
+411255,Ammonia cracking (refinery)
+411256,SMR (id 411256)
+411257,SMR HyCO
+411258,SMR HyCO syngas module
+411259,Alkaline water electrolyser (refinery)
+411260,Renewable ammonia
+411261,MtO
+411262,MtO feedstock module (fossil)
+411263,MtO feedstock module (renewable)
+411264,Steam cracker
+411265,Electrical steam cracker
+411266,Biomass pyrolysis to oil
+411267,Hydropyrolysis
+411268,MtA
+411269,MtA feedstock module
+411270,MtA feedstock module renewable
+411271,Bio-oil hydrodeoxygenation upgrading
+411272,Biomass hydrothermal liquefaction
+411273,Biomass Fischer-Tropsch - gasoline
+411274,Biomass Fischer-Tropsch - naphtha
+411275,Olefins product
+411276,Renewable olefins
+411277,Renewable olefins product
+411278,Renewable olefins product renewable
+411279,Renewable olefins product (relabeling)
+411280,Methanol synthesis (refinery)
+411281,Methanol synthesis feedstock module (refinery)
+411282,Sustainable methanol synthesis feedstock module (refinery)
+411283,Gasif.MeOH synthesis (refinery)
+411284,Gasif.MeOH synthesis2 (refinery)
+411285,Renewable methanol (refinery)
+411286,Renewable syngas
+411287,Waste gasification methanol synthesis (refinery)
+411288,Biomass gasification to producer gas (refinery)
+411289,Organosolv lignin
+411290,Lignin recovery
+411291,Lignin recovery feedstock module
+411292,Lignin recovery feedstock module2
+411293,Lignin to BTX
+411294,ATR (refinery)
+411295,Catalysed plastic waste pyrolysis aromatics
+411296,Renewable aromatics
+411297,Catalysed plastic waste pyrolysis naphtha
+411298,Renewable CO
+411299,Refinery heat module 300-500 °C derived gases
+411300,Refinery heat module 300-500 °C NG
+411301,Refinery heat module 300-500 °C hydrogen
+411302,Refinery heat module 300-500 °C electricity
+411303,Refinery heat module 300-500 °C derived gases renewable
+411304,Refinery heat module 500-1000 °C derived gases
+411305,Refinery heat module 500-1000 °C NG
+411306,Refinery heat module 500-1000 °C hydrogen
+411307,Refinery heat module 500-1000 °C electricity
+411308,Renewable naphtha product
+411309,Refinery CC
+411310,Base refinery
+411311,Base refinery fossil feedstock module
+411313,Base refinery bio-oil feedstock module
+411314,"NSU,NHT,ISO,CRF"
+411315,"NSU,NHT,ISO,CRF feedstock module"
+411316,"NSU,NHT,ISO,CRF feedstock module2"
+411317,FCC
+411318,FCC feedstock module
+411319,FCC feedstock module2
+411320,DCU
+411321,DCU feedstock module
+411322,DCU feedstock module2
+411323,HCK
+411324,Hydrocracking feedstock module heavy fuel oil - light fuel oil
+411325,Hydrocracking feedstock module - light fuel oil - jet fuel
+411326,Hydrocracking fuel module - HVR - HFO
+411327,Hydrocracking fuel module - fuel oil - lube oil
+411328,Hydrocracking feedstock module renewable heavy fuel oil - light fuel oil
+411329,Renewable hydrocracking feedstock module - light fuel oil - jet fuel
+411330,Renewable hydrocracking fuel module - HVR - HFO
+411331,Renewable hydrocracking fuel module - fuel oil - lube oil
+411332,HCK feedstock module - FT wax to fuels
+411333,Renewable HCK feedstock module - FT wax to fuels
+411334,HCK feedstock module - FT wax to lube
+411335,Renewable HCK feedstock module - FT wax to lube
+411336,HCK feedstock module - FT wax to jet fuel (high severity)
+411337,Renewable HCK feedstock module - FT wax to jet fuel (high severity)
+411338,HCK feedstock module - FT wax to naphtha+jet
+411339,Renewable HCK feedstock module - FT wax to naphtha+jet
+411340,HCK feedstock module - FT wax to lube+jet
+411341,Renewable HCK feedstock module - FT wax to lube+jet
+411342,HCK feedstock module - FT wax to lube+naphtha
+411343,Renewable HCK feedstock module - FT wax to lube+naphtha
+411344,HCK feedstock module - FT wax to real default slate (jet 60/LFO 30/naphtha 10)
+411345,Renewable HCK feedstock module - FT wax to real default slate (jet 60/LFO 30/naphtha 10)
+411346,Alkylation
+411347,Alkylation feedstock module
+411348,Renewable alkylation feedstock module
+411352,Visbreaker/thermal cracker
+411353,Thermal cracking feedstock module 1 - heavy fractions - gas oil
+411354,Thermal cracking feedstock module 2 - fuel and gas oil - naphtha
+411355,Renewable thermal cracking feedstock module 1 - heavy fractions - gas oil
+411356,Renewable thermal cracking feedstock module 2 - fuel and gas oil - naphtha
+411357,Thermal cracking feedstock module 3 - HVR - HFO
+411358,Renewable thermal cracking feedstock module 3 - HVR - HFO
+411359,Residue gasification for hydrogen production (with CO2 capture)
+411360,CHP feedstock module
+411361,CHP feedstock module2
+411362,Gas boiler proxy 1
+411363,Gas boiler proxy 2
+411364,Gas boiler proxy 3
+411365,Gas boiler proxy 4
+411366,Oil gasification to methanol
+411367,Oil gasification to methanol feedstock module - HFO
+411368,Oil gasification to methanol feedstock module - LFO
+411369,Oil gasification to methanol feedstock module - naphtha
+411370,Oil gasification to methanol feedstock module - gasoline
+411371,Oil gasification to methanol feedstock module - HVR
+411372,Renewable oil gasification to methanol feedstock module - HFO
+411373,Renewable oil gasification to methanol feedstock module - LFO
+411374,Renewable oil gasification to methanol feedstock module - naphtha
+411375,Renewable oil gasification to methanol feedstock module - gasoline
+411376,Renewable oil gasification to methanol feedstock module - HVR
+411377,Steam cracker feedstock module
+411380,Steam cracker feedstock module4
+411381,Steam cracker feedstock module5
+411382,Steam cracker feedstock module6
+411383,Renewable steam cracker feedstock module
+411384,Renewable steam cracker feedstock module2
+411386,Renewable steam cracker feedstock module4
+411387,Renewable steam cracker feedstock module5
+411388,Light naphtha steam cracker feedstock module
+411389,Renewable light naphtha steam cracker feedstock module
+411395,Renewable diesel (to light fuel oil)
+411400,Renewable petrol coke
+411401,Renewable heavy fuel oil
+411403,Renewable DG
+411404,Renewable naphtha (to naphtha)
+411405,Renewable ethanol
+411406,Renewable lubricants
+411407,Renewable reformate
+411408,Renewable jet fuel
+411409,Renewable gasoline
+411410,Renewable HVR
+411411,CRF
+411412,LPG product
+411413,Naphtha product
+411414,Gasoline product
+411415,Kerosene product
+411416,Diesel product
+411417,Fuel oil product
+411418,Diesel blend
+411419,CRF - heavy naphtha to reformate
+411420,CRF - heavy naphtha to reformate feedstock module
+411421,CRF - heavy naphtha to reformate feedstock module2
+411422,Maize to ethanol - dry milling and fermentation process
+411423,NSU feedstock module
+411424,NSU feedstock module renewable
+411425,NSU
+411426,Light naphtha to naphtha product
+411427,Renewable light naphtha to naphtha product
+411428,Heavy naphtha to naphtha product
+411429,Renewable heavy naphtha to naphtha product
+411430,Plant oil to biodiesel (transesterification)
+411431,HVO (NExBTL) process
+411432,Renewable LPG product
+411433,Renewable naphtha product (id 411433)
+411434,Renewable gasoline product
+411435,Renewable kerosene product
+411436,Renewable diesel product
+411437,Renewable fuel oil product
+411438,Bio-asphaltene as renewable bitumen product (direct)
+411439,Lignin + bio-asphaltene as bitumen product (blend)
+411440,CRF feedstock module
+411441,Renewable CRF feedstock module
+411442,Bitumen product
+411443,Reformate product
+411444,Lubricants product
+411445,PET coke product
+411446,Renewable bitumen product
+411447,Renewable reformate product
+411448,Renewable lubricants product (from carrier)
+411449,Renewable PET coke product
+411450,Renewable naphtha product renewable
+411451,Renewable gasoline product renewable
+411452,Renewable diesel product renewable
+411453,Renewable kerosene product renewable
+411454,Renewable fuel oil product renewable
+411455,Renewable bitumen product renewable
+411456,Renewable reformate product renewable
+411457,Renewable lubricants product renewable
+411458,Renewable PET coke product renewable
+411459,Renewable ethanol product
+411460,Reformate gasoline product
+411461,Renewable aviation product
+411462,Renewable navigation product
+411463,Renewable land transport product
+411464,Renewable lubricants product (from product)
+411465,Renewable PET coke product2
+411466,Lignin as asphalt
+411467,Lignin as asphalt renewable
+411468,BTX as reformate
+411469,Renewable BTX as reformate
+411470,Renewable methanol as navigation fuel
+411471,Renewable diesel as navigation fuel
+411472,Renewable HFO as navigation fuel
+411473,Renewable diesel land transport fuel
+411474,Renewable gasoline land transport fuel
+411475,Electricity medium
+411476,Electricity low
+411480,Methanol to kerosene (MtO/Oligomerization)
+411481,Methanol to kerosene (MtO/Oligomerization) feedstock module
+411482,Renewable methanol to kerosene (MtO/Oligomerization) feedstock module
+411500,Heavy fuel oil as household fuel
+411501,Light fuel oil as household fuel
+411502,LPG as household fuel
+411503,Light fuel oil as industry fuel
+411504,Heavy fuel oil as industry fuel
+411505,PET coke as industry fuel
+1556001,Methanol product
+1556002,Renewable methanol product
+1556003,Renewable methanol product (relabeling)
+1556004,LPG as navigation fuel
+1556005,LPG as land transport fuel
+3017,PRDS proxy
+4,Post-combustion CCS steel
+1110,Blast furnace
+1111,Blast furnace wind
+1120,Direct reduction
+1121,DRI fuel switch H2
+1122,DRI fuel switch NG
+1210,Basic oxygen furnace
+1220,Electric arc furnace
+1222,EAF secondary
+1130,Steelworks gas power plant
+1556006,Electrical steam cracker feedstock module - naphtha
+1556007,Electrical steam cracker feedstock module - renewable naphtha
+1556008,Electrical steam cracker feedstock module - light naphtha
+1556009,Electrical steam cracker feedstock module - renewable light naphtha
+1556010,Electrical steam cracker feedstock module - gasoline
+1556011,Electrical steam cracker feedstock module - renewable gasoline
+1556012,Electrical steam cracker feedstock module - light fuel oil
+1556013,Electrical steam cracker feedstock module - renewable light fuel oil
+1556014,Electrical steam cracker feedstock module - jet fuel
+1556015,Electrical steam cracker feedstock module - renewable jet fuel
+1556016,Electrical ethane steam cracker
+1556017,Electrical gas steam cracker (LPG/ethane flexible)
+1556018,Gas steam cracker feedstock module - LPG
+1556019,Gas steam cracker feedstock module - ethane
+1556020,Gas steam cracker feedstock module - renewable LPG
+1556021,Electrical gas steam cracker feedstock module - LPG
+1556022,Electrical gas steam cracker feedstock module - ethane
+1556023,Electrical gas steam cracker feedstock module - renewable LPG
+1556024,CHP feedstock module lignin char
+1556025,CHP feedstock module biochar
+1556026,ATR with CC (chemicals)
+1556027,ATR with CC (refinery)
+1556028,Renewable Fischer-Tropsch synthesis feedstock module - lube
+1556029,Fischer-Tropsch synthesis (wax route)
+1556030,Fischer-Tropsch synthesis (wax route) feedstock module
+1556031,Fischer-Tropsch synthesis (wax route) renewable feedstock module
+1556032,Renewable oil to bio crude (high quality)
+1556033,Renewable oil to FT wax
+1556034,Renewable diesel as household fuel
+1556035,Renewable heavy fuel oil as household fuel
+1556036,Renewable diesel as industry fuel
+1556037,Renewable heavy fuel oil as industry fuel
+1556038,Renewable LPG as household fuel
+1556039,Renewable PET coke as industry fuel
+1556040,Kerosene as land transport fuel
+1556041,Renewable kerosene as land transport fuel
+1556042,Oil gasification to methanol and hydrogen
+1556043,Oil gasification to methanol and hydrogen feedstock module - HVR
+1556044,Renewable oil gasification to methanol and hydrogen feedstock module - HVR
+1556045,Oil gasification to methanol and hydrogen feedstock module - HFO
+1556046,Renewable oil gasification to methanol and hydrogen feedstock module - HFO
+1556047,Oil gasification to methanol and hydrogen feedstock module - LFO
+1556048,Renewable oil gasification to methanol and hydrogen feedstock module - LFO
+1556049,Oil gasification to methanol and hydrogen feedstock module - naphtha
+1556050,Renewable oil gasification to methanol and hydrogen feedstock module - naphtha
+1556051,Oil gasification to methanol and hydrogen feedstock module - gasoline
+1556052,Renewable oil gasification to methanol and hydrogen feedstock module - gasoline
+1556900,Captured CO2 venting
+4530,All oxygen special glass

@@ -1,0 +1,67 @@
+id,name
+200,Limestone (lime)
+201,Limestone (cement)
+220,Quicklime conv.
+240,Baked clinker
+250,Milled cement
+251,Low carbon 50
+260,Quicklime
+270,Lime
+301,Wood pulp
+302,Recycled fibres
+310,Mechanical pulp
+311,Chemical pulp
+312,Recycled pulp
+313,Proxy pulp
+320,Boards and packaging
+321,Graphic paper
+322,Special and other paper
+401,Raw glass materials
+410,Flat glass
+411,Container glass
+412,Special and other glass
+501,Ammonia
+546,Methanol
+600,MSW treated
+601,Hazardous waste treated
+602,LPG product
+603,Naphtha product
+604,Gasoline product
+605,Kerosene product
+606,Diesel product
+607,Fuel oil product
+608,Bitumen product
+609,Reformate product
+610,Lubricants product
+611,Olefins product
+612,PET coke product
+613,Aviation fuel product
+614,Navigation fuel product
+615,Land transport fuel product
+616,Aviation fuel product renewable
+617,Navigation fuel product renewable
+618,Land transport fuel product renewable
+619,Fuel oil product renewable
+620,Renewable bitumen product
+621,Renewable reformate product
+622,Renewable lubricants product
+623,Renewable olefins product
+624,Renewable PET coke product
+625,Renewable ethanol product
+626,Renewable naphtha
+627,Household fuel product
+628,Industry fuel product
+645,Steam
+646,Electricity
+11556,Renewable methanol product
+58001,Aromatics product
+102,Sinter
+103,Iron ore pellets
+111,Pig iron
+112,Sponge iron
+121,Raw steel hot
+122,Scrap
+123,Raw steel hot secondary
+701,Aluminium
+702,Molten aluminium
+703,Aluminium scrap

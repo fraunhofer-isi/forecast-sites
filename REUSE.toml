@@ -128,3 +128,10 @@ path = ".git/**"
 precedence = "closest"
 SPDX-FileCopyrightText = "NOASSERTION"
 SPDX-License-Identifier = "NOASSERTION"
+
+# Transience input data: restricted to the Transience project (overrides the AGPL defaults above)
+[[annotations]]
+path = "resources/input/combined_transience_8sector/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Fraunhofer-Gesellschaft e.V., München"
+SPDX-License-Identifier = "LicenseRef-Transience-Data"

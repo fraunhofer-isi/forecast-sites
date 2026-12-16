@@ -1,0 +1,36 @@
+id,name
+1,CO2 (high purity)
+2,CO2 (low purity)
+721,Methanol synthesis. feedstock module
+1003,Captured CO2 renewable
+1005,MtO feedstock module
+1006,MtA feedstock module
+1007,MtF feedstock module
+1008,Sweetshift feedstock module
+1009,FT feedstock module
+1010,Steam cracker feedstock module
+1011,Gas steam cracker feedstock module
+1012,Electrical gas steam cracker feedstock module
+1013,Electrical steam cracker feedstock module
+1014,Crude oil catalytic cracking feedstock module
+1015,MtF feedstock module 2
+1016,Lignin recovery feedstock module
+1017,CHP feedstock module
+1018,Base refinery feedstock module
+1019,"NSU,NHT,ISO,CRF feedstock module"
+1020,FCC feedstock module
+1021,DCU feedstock module
+1022,HCK feedstock module
+1023,Alkylation feedstock module
+1024,Base lube oils feedstock module
+1025,Thermal cracking feedstock module
+1026,FT+HCK integrated capacity link
+1027,Hydropyrolysis capacity link
+1028,CRF feedstock module
+1029,CRF - heavy naphtha to reformate feedstock module
+1030,NSU feedstock module link
+1031,MeOH-Naphtha(HBEA) link
+1032,MeOH-Kerosene(MtO-Olig) link
+1033,Fischer-Tropsch synthesis (wax route) feedstock module
+1034,Oil gasification to methanol and hydrogen feedstock module
+9,CO2 captured

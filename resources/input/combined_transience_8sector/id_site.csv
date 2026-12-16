@@ -1,0 +1,784 @@
+id,name
+1000003,Wopfinger Stein und Kalkwerke Plant (Waldegg)
+1000007,Peggau Plant
+1000018,Schretter Vils
+1000025,Zementwerk Leube GmbH (Golling)
+1000031,LHOIST INDUSTRIE sa - Site de On
+1000036,Usine d'Hermalle
+1000046,Usine de Namêche
+1000047,Carmeuse Four à chaux Aisemont
+1000048,Carmeuse Four à chaux Moha
+1000068,ZNHV (Golemo Malovo)
+1000072,Kaltsit AD (Asenovgrad)
+1000084,VÁPENKA VITOSOV s.r.o. (Lestina)
+1000086,"KOTOUC STRAMBERK, spol. s r.o."
+1000088,"Vápenka Certovy schody, s.r.o. (Tman)"
+1000091,závod Mokrá (Mokrá-Horákov)
+1000100,Märker Kalk GmbH (Blaustein)
+1000106,HeidelbergCement AG Kalkwerk Istein (Efringen-Kirchen)
+1000126,FELS-WERKE GmbH Kalkwerk Münchehof (Seesen)
+1000149,Rheinkalk GmbH Werk Flandersbach (Wülfrath)
+1000154,Kalkwerke H. Oetelshofen GmbH & Co. KG (Wuppertal)
+1000174,Calcis Lienen GmbH & Co.KG
+1000186,Rheinkalk GmbH Werk Messinghausen (Brilon)
+1000190,Lhoist Western Europe - Rheinkalk GmbH Werk Hönnetal (Menden)
+1000191,Diamant Plant (Erwitte)
+1000195,Schaefer Kalk GmbH & Co. KG Werk Steeden (Runkel)
+1000202,Schaefer Kalk GmbH & Co. KG Werk Hahnstätten
+1000217,Kalkwerk Saal (Saal a. d. Donau)
+1000218,Walhalla Kalk GmbH & Co. KG (Regensburg)
+1000232,Märker Kalk GmbH (Harburg)
+1000235,Fels-Werke GmbH Kalkwerk Rüdersdorf
+1000253,FELS-WERKE Kalkwerk Rübeland
+1000254,FELS-WERKE Kalkwerk Kaltes Tal (Elbingerode)
+1000282,Calcis Warstein GmbH & Co. KG - Kalkwerk Warstein
+1000294,K. RAIKOS S.A. (???????????)
+1000301,"ANDALUZA DE CALES, S.A. (Morón de la Frontera (Sevilla))"
+1000302,"CALGOV, S.A. (Estepa (Sevilla))"
+1000325,"DOLOMITAS DEL NORTE,S.A (VOTO (Cantabria))"
+1000341,CALES DE PACHS (Pacs del Penedes (Barcelona))
+1000367,CAL DE CASTILLA S.A. (Arganda del Rey (Madrid))
+1000371,"CAL INDUSTRIAL, S.L (Tiebas (Navarra))"
+1000414,"NORDKALK Oyj Abp, Raahen kalkinpolttamo"
+1000415,"Nordkalk Oy Ab, Tytyrin kalkkitehdas (Lohja)"
+1000416,"SMA MINERAL OY, Röyttän Kalkkitehdas (Tornio)"
+1000452,LHOIST FRANCE OUEST- Usine de Sauveterre (Sauveterre la Lemance)
+1000465,Rochefort Plant (Rochefort sur Nenon)
+1000482,CARRIERES ET FOURS A CHAUX DE DUGNY
+1000484,Heming Plant
+1000489,LHOIST FRANCE OUEST (Neau)
+1000490,Pigeon Chaux - Usine de Vaiges
+1000496,Chaux de Provence SACAM (Châteauneuf les Martigues)
+1000502,CHAUX DE LA TOUR (Ensues la Redonne)
+1000510,Altkirch Plant
+1000517,Lumbres Plant
+1000518,CHAUX ET DOLOMIES DU BOULONNAIS
+1000524,LHOIST FRANCE OUEST usine des Gaillards (Saint Gaultier)
+1000561,Calmit Hungária Mészmuvek Kft. (Lábatlan)
+1000562,Carmeuse Hungária Kft. (Beremend)
+1000576,Premier Periclase Limited (Drogheda)
+1000604,STABILIMENTO DI CERAINO DI DOLCE' (VR)
+1000679,UNICALCE S.P.A. (Narni (TR))
+1000680,CALCE S. PELLEGRINO SPA (Itri (LT))
+1000685,Unicalce - Stabilimento di Lecco
+1000686,Unicalce - Stabilimento di Brembilla
+1000687,Unità Produttiva Fassa di Montichiari (Monitchiari (BS))
+1000701,Portovesme s.r.l. Stabilimento di Portovesme
+1000745,NorFraKalk (Verdal)
+1000780,"Zaklady Przemyslu Wapienniczego ""Trzuskawica"" S.A. (Nowiny)"
+1000788,Lhoist Bukowa Sp. z o.o. (Krasocin)
+1000789,Zaklady Wapiennicze Lhoist S.A. Jednostka Produkcyjna w Tarnowie Opolskim (Tarnów Opolski)
+1000795,"Trzuskawica S.A., Zaklad Kujawy (Piechcin)"
+1000796,"Zaklady Wapiennicze Lhoist S.A, Jednostka Produkcyjna w Górazdzach (Górazdze)"
+1000814,"LUSICAL, Companhia Lusitana de Cal  SA"
+1000842,SC CARMEUSE HOLDING SRL- Punct de lucru Fieni
+1000843,SC CARMEUSE HOLDING SRL - Punct de lucru Chiscadaga (Soimus)
+1000851,SC PRESCON BV SA - Fabrica de var Stejaris (Brasov)
+1000854,Targu Jiu Plant (Tg. Jiu)
+1000860,Kalkproduktion Storugns AB (LÄRBRO)
+1000861,Nordkalk / Köping
+1000862,Partek Nordkalk i Luleå AB
+1000864,"SMA Svenska Mineral AB, RÄTTVIKS KALKVERK"
+1000906,Calmit s.r.o. - Výroba vápna (Tisovec)
+1000907,"Carmeuse Slovakia, s.r.o. - Závod vápenka Kosice"
+1000908,"Carmeuse Slovakia, s.r.o. - Vápenka Slavec, lom Slavec, lom Gombasek"
+1000910,DOLVAP s.r.o. - Výroba vápna (Varín)
+1000954,UNICALCE SPA - Stabilimento di Bernezzo
+1001033,Fours à chaux de Sorcy
+1001045,C.I.F.C.
+1001071,BOCAHUT SAS
+1001433,FELS-WERKE Kalkwerk Hornberg
+1001435,voestalpine Stahl GmbH
+1001608,SC CARMEUSE HOLDING SRL
+1001651,Veitsch-Radex Breitenau (Breitenau am Hochlantsch)
+1001657,Ernstbrunner Kalktechnik Ernstbrunn
+1001658,Styromagnesit Steirische Magnesitindustrie GmbH (St. Katharein)
+1001663,Veitsch-Radex Hochfilzen
+1001664,Baumit Baustoffe Bad Ischl
+1001678,VOEST-Alpine Stahl Linz (Kalk) Steyrling
+1001735,Carmeuse Four à chaux Seilles
+1001770,SMA Mineral Burgas Var Ltd. - Burgas
+1001874,"HASIT Sumavské vápenice a omítkárny, s.r.o. (posta Horazdovice)"
+1001897,Kalkofen der Zuckerfabrik Zeitz
+1001919,Kalkofen Trollius (Lauterhofen)
+1001920,Kalkwerk Meissner
+1001933,Kalkofen Zuckerfabrik Könnern
+1001942,Kalkbrennanlage Uelzen
+1001956,Bergmann Kalkofen 1 (Kasendorf)
+1001957,Bergmann Kalkofen 2 (Kasendorf)
+1001958,Zuckerfabrik Warburg
+1001959,Kalkbrennanlage Schladen
+1001986,Weißzuckeranlage NAP-1031 - Kalkofen (Anklam)
+1001988,Kalkofen Zuckerfabrik Euskirchen
+1002004,Kalkbrennanlage Nordstemmen
+1002014,Erdgasbefeuerter Ringschachtofen (Painten b. Kelheim)
+1002021,Zuckerfabrik Rain Kalkofen
+1002031,Zuckerfabrik Plattling Kalkofen
+1002035,Kalkofen Zuckerfabrik Jülich
+1002068,Schachtofenanlage Caaschwitz
+1002071,Wünschendorfer Dolomitwerk GmbH
+1002110,Anlage zum Herstellen von Kalk (Großenlüder)
+1002112,Kalkofen Zuckerfabrik Lage
+1002122,Zuckerfabrik Wabern
+1002150,Mehrkammer-Schachtofen (Üxheim)
+1002173,Kalkschachtofen Halle/Westfalen
+1002174,Ndl. Akdolit - Anlage z. Brennen v. Dolomitgestein (Pelm)
+1002211,Zuckerfabrik Offenau - Kalkofen
+1002215,Kalkbrennanlage Klein Wanzleben (Stadt Wanzleben-Börde)
+1002220,"Kalkofen, Zuckerfabrik Ochsenfurt"
+1002224,Kalkofen der Zuckerfabrik Brottewitz
+1002230,Anlage zum Brennen von Kalk Rheine
+1002261,Ringschachtofen Merdingen
+1002287,Kalkofen Zuckerfabrik Appeldorn (Kalkar-Appeldorn)
+1002335,Dolomitbrennanlage Grevenbrück (Lennestadt)
+1002346,Fels KG NSO Katlenburg-Lindau (Kaltenburg-Lindau)
+1002393,Kalkbrennmahlanlage (Eisenhüttenstadt)
+1002402,Zuckerfabrik Offstein Kalkofen (Obrigheim)
+1002423,Kalkbrennanlage Clauen (Hohenhameln)
+1002453,AS Nordkalk
+1002475,Cales de Llierca S.A. (Argelaguer (Girona))
+1002481,Calera de San Cucao S.A. (Llanera (Asturias))
+1002531,"Magnesitas Navarras, S.A. (Zubiri)"
+1002541,PLANTA DE CASTRO URDIALES (CASTRO URDIALES (Cantabria))
+1002568,Tudela Veguín (Tudela Veguín (Asturias))
+1002691,"Industria de Transformaciones, SA (Calanda)"
+1002743,Comercial e Industrial Aries S.A. - 1 (Olesa de Bonesvalls (Barcelona))
+1002754,Cales Granada S.A. (Huertor Santillán (Granada))
+1002842,Dolomías de Aragón S.L. (Mores (Zaragoza))
+1002843,"CAL INDUSTRIAL, S.L. (Girona (Girona))"
+1002844,Calera de Alzo S.L (Altzo (Guipúzcoa))
+1002854,"Magnesitas de Rubián, S.A. (O Incio)"
+1002868,Comercial e Industrial Aries S.A. (LA PUEBLA DE ALBORTON (Zaragoza))
+1002879,Cales de la Plana S.A (Xilxes (Castellón))
+1003011,Paraisten kalkkitehdas (Parainen)
+1003244,SOCIETE DES FOURS A CHAUX DE SORCY
+1003316,Usine à Chaux CIFC (Châteauneuf-les-Martigues)
+1003329,CCBC LA BUISSE
+1003331,CHAUX DE SAINT ASTIER
+1003356,CCBC POLIENAS
+1003358,KERNEOS ALUMINATE TECHNOLOGIES (LE TEIL)
+1003414,ECL DUIN
+1003625,TERNA MAG S.A. (???????)
+1003647,?????? ?. ???????? ?.?. (?????????)
+1003654,CAO HELLAS ?????????? ???????????? ????
+1003658,???????????? ????? ?.???????????? & ???? ?.?.?. (FERON MUNICIPALITY)
+1003668,???????? ???????????? - ???? ?????? ?? (?????? (??????))
+1003669,CaO HELLAS ?????????? ???????????? ???? (?????)
+1003679,????????? ?????????
+1003686,?????? - ???????????? - ?????????? ?.?. (????? ?????????)
+1003687,???????????? ?????????? ?.?.
+1003692,?????????? ????????
+1003704,TSAROUCHAS THEODORES SONS (????? ??????????)
+1003705,?. ???????? & ??? 0.?. (????? ??? ???????)
+1003710,???????????? ?????? ?.?. (????? ??????????? - ?????)
+1003732,POGON II (Sirac)
+1003733,POGON I (Sirac)
+1003735,GIRK Kalun d.d. (Drnis)
+1003784,Clogrennane Lime Limited (Toonagh Lime Works) (Clondalkin)
+1003785,Clogrennane Lime Ltd.
+1003815,Moccia industria Stabilimento Calce
+1003820,FORNI PER PRODUZIONE CALCE
+1003835,Stabilimento di Palagiano (Palagiano (TA))
+1003894,Stabilimento di Marsciano
+1003896,OLIFER- ACP SPA STABILIMENTO DI CIVIDATE AL PIANO
+1003899,Toppetti 2 S.r.l. - Stabilimento di Todi (PG)
+1003976,Calce Dolomia S.p.A. - Stabilimento di Bernezzo
+1004048,Stabilimento di Campiglia Marittima (Campiglia Marittima (LI))
+1004075,UNITA' PRODUTTIVA DI SPRESIANO
+1004103,Stabilimento di Schio
+1004105,Unicalce - Stabilimento di Lisso
+1004179,ITALCALCE SRL
+1004236,Stabilimento di Dunarobba
+1004238,DOLOMITE FRANCHI S.p.A.
+1004244,INDUSTRIA DEI PRODOTTI MINERALI
+1004360,Verdalskalk AS (Inderøy)
+1004377,SMA Mineral AS (Mo i Rana)
+1004390,Instalacja do produkcji wapna (Stargard Szczecinski)
+1004434,WAPNIALNIA ARCELORMITTAL DABROWA GÓRNICZA
+1004520,M1.2 PIEC WAPIENNY (Ostrowiec Swietokrzyski)
+1004558,PIEC WAPIENNY (Glinojeck)
+1004559,Instalacja do produkcji wapna Sabinów (Czestochowa)
+1004572,Microlime
+1004720,SC Carm. Hold. SRL Brasov-Pdl ValeaMarePravat (Valea Mare Pravat)
+1004730,S.C. CELCO S.A. (CORBU)
+1004751,SC Oltchim SA (Valcea)
+1004773,Boda Kalkverk (BODA KYRKBY)
+1004777,"Kalkugnen, Stockviksverken"
+1004795,Oxelö Kalkverk (OXELÖSUND)
+1004866,Sandarne Kalkverk
+1004989,"IGM Zagorje, d.o.o. (Zagorje ob Savi)"
+1005007,"SLOVMAG, a.s. Lubeník"
+1005021,"Výroba magnezitového slinku, divízia Bociar (Jelsava)"
+1005022,"Výroba magnezitového slinku, SMZ, a.s. Jelsava"
+1005029,"Calmit spol. s r.o., závod Zirany"
+2000012,Sappi Austria Produktions-GmbH & Co. KG
+2000015,Mayr-Melnhof Karton Gesellschaft m.b.H.
+2000020,Mondi Frantschach GmbH
+2000041,STORA ENSO LANGERBRUGGE
+2000044,SAPPI LANAKEN
+2000051,BURGO ARDENNES sa
+2000052,OUDEGEM PAPIER
+2000073,MONDI STAMBOLIYSKI EAD
+2000087,Biocel Paskov a.s.
+2000103,SCA Hygiene Products GmbH Consumer Products
+2000128,Nordland Papier GmbH Papierfabrik
+2000319,FACTORIA MONTAÑANESA
+2000419,Kotkamills Oy Kotkan tehtaat
+2000422,Stora Enso Oyj Veitsiluodon tehdas
+2000451,TEMBEC TARTAS SAS
+2000620,Mosaico s.r.l. - Stabilimento di Tolmezzo
+2000713,Sappi Maastricht BV
+2000741,"Borregaard AS, avd. spesialcellulose"
+2000819,Complexo Industrial de Setúbal da Portucel
+2000876,Smurfit Kappa Kraftliner Piteå
+2000903,VIPAP VIDEM KRSKO d.d.
+2000905,Bukocel a.s.
+2000912,Mondi SCP a.s. - výroba papiera a celulózy
+2000943,Palm Paper Ltd Former British Sugar Site
+2001665,Rondo Ganahl Frastanz
+2001679,Profümed GmbH
+2001688,LPC Belgium
+2001789,KOSTENEZ –HHI Ltd.
+2001934,Papierfabrik Wepa Leuna
+2002032,Papierfabrik Weener
+2002363,Papiermaschine 4 Duisburg
+2002430,Skjern Papirfabrik A/S
+2002452,AS Estonian Cell
+2002454,Horizon Tselluloosi ja Paberi AS
+2002546,Zubialde S.A.
+2002638,Papertech S.L.
+2003109,Nokian tehdas
+2003233,Site de Kunheim
+2003247,Papeteries de Clairefontaine
+2003379,NORSKE SKOG GOLBEY
+2003397,PAPETERIES DU RHIN
+2003456,Flint Site - Delyn Mill
+2003572,Whiteley Ltd
+2003574,Hollingsworth & Vose Co Ltd
+2003661,??????? ?.?.?.?.
+2003691,??? - ?????????? ???????? ?????? ?.?.
+2003767,Dunacell Dunaújvárosi Papírgyár- lúgregen. kazán
+2003769,Higi Papír
+2003850,Stabilimento di Sarego
+2004052,Mosaico Srl - Stabilimento di Treviso
+2004183,Stabilimento di Romagnano Sesia
+2004252,Katiline
+2004278,Van Houtum Holding B.V.
+2004282,Mayr-Melnhof Eerbeek B.V.
+2004321,Eska Graphic Board Sappemeer
+2004361,Vajda-Papir Scandinavia AS
+2004365,Nordic Paper Greåker
+2004371,Hellefoss AS
+2004375,Rygene Smith & Thommesen AS
+2004406,Instalacja do produkcji papieru
+2004432,Ostroleka Mill
+2004458,Kotlownia Instalacja do produkcji papieru
+2004606,AMS-BR STAR PAPER S.A.
+2004616,Fábrica de Cartão Multiplex
+2004660,Fábrica de Papel de Medros Lda.
+2004741,SC COMCEH SA
+2004816,Svenska Pappersbruket AB
+2004849,Hallsta Pappersbruk
+2004983,Kolicevo karton d.o.o.
+2004990,Paloma d.d.
+2005005,"SHP Harmanec, a.s."
+2005017,Výroba papiera v Slavosovciach
+2005134,Kostinbrod Mill
+2005136,Belisce Mill
+2005137,Zagreb Mill
+2005138,Cervená Recice Mill
+2005140,Novosedlice Mill
+2005141,Olsany Mill
+2005146,Kemi Mill
+2005191,Miskolc Mill
+2005226,Panevezys Mill
+2005239,Kostrzyn Mill
+2005245,Myszkow Mill
+2005251,Warsaw Mill
+2005260,Braila Mill
+2005261,Dej Mill
+2005262,Targoviste Mill
+2005267,Buñuel Mill
+2005271,Iurreta Mill
+2005282,Däniken Mill
+2005283,Grellingen Mill
+2005287,Aarepapier AG (Niedergösgen Mill)
+2005289,Utzenstorf Mill
+2005529,Fuzine Mill
+2005531,Lochovice Mill
+2005557,Casarsa della Delizia Mill
+3000003,Wopfinger Stein und Kalkwerke Plant
+3000005,Zementwerk Hatschek GmbH
+3000006,Wietersdorf Plant
+3000008,Retznei Plant
+3000009,Mannersdorf Plant
+3000011,Kirchdorfer Zementwerk Hofmann
+3000018,Schretter Vils
+3000019,Gartenau Plant
+3000027,Antoing Plant
+3000029,Lixhe Plant
+3000064,Beloizvorski Cement Plant
+3000065,Zlatnopanegki Plant
+3000077,Vassiliko Plant
+3000080,Hranice Plant
+3000085,Cizkovice Plant
+3000089,Mokra Plant
+3000090,Radotin Plant
+3000093,Prachovice Plant
+3000099,Mergelstetten Plant
+3000105,Wössingen Plant
+3000108,Allmendingen Plant
+3000109,Schelklingen Plant
+3000112,Dotternhausen Plant
+3000129,Höver Plant
+3000171,Plant Kollenbach
+3000173,Lengerich Plant
+3000182,Geseke Plant
+3000185,Erwitte Plant
+3000191,Diamant Plant
+3000197,Amöneburg Plant
+3000200,Großenluder Plant
+3000203,Üxheim Plant
+3000205,Göllheim Plant
+3000214,Rohrdorf Plant
+3000220,Burglengenfeld Plant
+3000223,Solnhofen Plant
+3000226,Lengfurt Plant
+3000227,Karlstadt Plant
+3000231,Märker/Harburg Plant
+3000234,Rüdersdorf Plant
+3000242,Bernburg Plant
+3000246,Karsdorf Plant
+3000255,Deuna Plant
+3000263,Zementwerke Krogbeumker GmbH & Co KG
+3000288,Aalborg Portland
+3000289,Milaki Plant
+3000291,Kamari Plant
+3000293,Thessaloniki Plant
+3000305,Carboneras Plant
+3000308,Niebla Plant
+3000309,Málaga Plant
+3000315,Morata de Jalon Plant
+3000320,Abono I & II Plant
+3000326,Mataporquera Plant
+3000329,Toral de los Vados Plant
+3000330,Hontoria Plant
+3000336,Castillejo Anover Plant
+3000338,Villanueva de la Sagra Plant
+3000342,Sant Vincenc dels Horts Plant
+3000343,Alcanar Plant
+3000344,Montcada i Reixach Plant
+3000356,Alicante (white) Plant
+3000357,Sagunto Plant
+3000368,El Alto Plant
+3000372,Olazagutía Plant
+3000375,Lemona Plant
+3000390,Alconera Plant
+3000439,Lappeenranta Plant
+3000440,Parainen Plant
+3000453,Ranville Plant
+3000458,Couvrot Plant
+3000465,Rochefort Plant
+3000469,Le Teil Plant
+3000471,Montalieu Plant
+3000475,Val-d'Azergues Plant
+3000481,Xeuilley Plant
+3000484,Heming Plant
+3000487,Saint-Pierre-la-Cour Plant
+3000493,Grave-de-Peille
+3000501,La Malle Plant
+3000507,Port-la-Nouvelle Plant
+3000508,Beaucaire Plant
+3000510,Altkirch Plant
+3000512,Martres Plant
+3000522,Airvault Plant
+3000523,Bussac-Forêt Plant
+3000559,TC Sv Juraj Plant
+3000560,Koromacno Plant
+3000563,Vac Plant
+3000564,Beremend Plant
+3000572,Kiralyegyháza Plant
+3000575,Platin Plant
+3000577,Lagan Cement Ltd Plant
+3000587,Robilante Plant
+3000591,Caravate Plant
+3000592,Ternate Plant
+3000594,Calusco Plant
+3000598,Rezzato Plant
+3000610,Pederobba Plant
+3000624,Piacenza Plant
+3000625,Vernasca Plant
+3000632,Castel Focognano Rassina Plant
+3000633,Gubbi Plant
+3000637,Colleferro Plant
+3000638,Guidonia Plant
+3000645,Cagnano Plant
+3000650,Barletta Plant
+3000654,Galatina Plant
+3000655,Matera Plant
+3000657,CALMECEMENTI
+3000658,Isola delle Femmine Plant
+3000663,Ragusa Plant
+3000664,Augusta Plant
+3000667,Siniscola Plant
+3000668,Samatzai Plant
+3000669,Fanna Plant
+3000671,Sesto Campano Plant
+3000707,Rumelange Plant
+3000709,Broceni Plant
+3000744,Kjøpsvik Plant
+3000775,Chelm Plant
+3000776,Nowiny Plant
+3000777,Odra Plant
+3000778,Kujawy Plant
+3000779,Malogoszcz Plant
+3000786,Gorazdze Plant
+3000827,Secil-Outao Plant
+3000831,Alhandra Plant
+3000832,Loule Plant
+3000837,Hoghiz Plant
+3000838,Medgidia Plant
+3000844,Fieni Plant
+3000846,Campulung Plant
+3000847,Alesd Plant
+3000858,Skövde Plant
+3000859,Slite Plant
+3000901,Anhovo Plant
+3000909,Horne Srnie Plant
+3000911,Rohoznik Plant
+3000913,Ladce Plant
+3000915,Turna Plant
+3000918,Rugby Plant
+3000925,Tunstead Plant
+3000965,Sarche di Calavino Plant
+3001114,Rudniki Plant
+3001116,Ozarow Plant
+3001161,Santa Margarida i els Monjos Plant
+3001241,Aberthaw Works
+3001242,Cauldon Works
+3001254,Ketton Factory
+3001255,Padeswood Factory
+3001256,Ribblesdale Factory
+3001269,Volos Plant
+3001270,Aspropyrgos Plant
+3001273,Cookstown Works
+3001282,Dunbar Works
+3001407,Zementwerke Ennigerloh
+3001541,Gaurain-Ramecroix/Chercq Plant
+3001606,TC Sv Kajo Plant
+3002798,Bunol (Grey) Plant
+3004617,"SECIL Martingança, S.A."
+3004646,Souselas Plant
+3004703,Bicaz Plant (Tasca)
+3005512,Drepano Plant
+3001456,Eclepens Plant
+3001461,Pery La Heutte Plant
+3001458,Untervaz Plant
+3001457,Wurenlingen Plant
+3001459,Moriken Wildegg Plant
+3001460,Cornaux Plant
+3000181,Geseke Plant
+3005701,Alcalá Plant
+3000377,Arrigorriaga Plant
+3005700,Nasice Plant
+3001434,Limerick Plant
+3000578,Balleyconnell Plant
+3000681,Barile Plant
+3000634,Barbetti Gubbio Plant
+3000743,Brevik Plant
+3000833,Pataias Plant
+3000845,Chiscadaga Plant
+3001240,Derbyshire Plant
+4000026,Borealis Agrolinz Melamine GmbH
+4000054,BASF ANTWERPEN
+4000075,NEOHIMAD
+4000120,YARA Brunsbüttel GmbH
+4000248,SKW Stickstoffwerke Piesteritz GmbH
+4000269,INEOS Köln GmbH
+4000278,BASF SE
+4000403,"FÁBRICA DE PALOS (FERTIBERIA, S.A.)"
+4000404,FERTIBERIA
+4000529,Borealis Chimie - Usine de Grand Quevilly
+4000552,BOREALIS PEC-RHIN SAS
+4000555,Proizvodnja gnojiva
+4000723,YARA Sluiskil BV
+4000734,Bio Methanol Chemie Nederland (BioMCN)
+4000750,"Yara Norge, Yara Porsgrunn"
+4000801,"Zaklady Chemiczne ""POLICE"" S.A."
+4000803,"Zaklady Azotowe ""Pulawy"" S.A."
+4000804,ANWIL S.A.
+4000805,Grupa Azoty Zaklady Azotowe Kedzierzyn Spólka Akcyjna
+4000809,Grupa Azoty S.A.
+4000952,"AB ""Achema"""
+4000959,Nitrogénmuvek Zrt.
+4000987,YARA France
+4001078,YARA ITALIA  SpA - STAB. FERRARA
+4001126,UNIPETROL RPA
+4001190,Chemelot Site Permit BV
+4001304,YARA TERTRE sa-nv - CETPROBEL sa
+4001508,SC AZOMURES SA
+4005000,Duslo a.s. Sa?a
+7910001,OMV Refining and Marketing GmbH - Schwechat (AT)
+7910002,B.A.S.F. ANTWERPEN - Antwerpen (BE)
+7910003,Klesch Group LTD und Klesch Petroleum Holdings LTD - Hemmingstedt (DE)
+7910004,OMV Deutschland GmbH - Burghausen (DE)
+7910005,Basell Polyolefine GmbH - Münchsmünster (DE)
+7910007,Basell Polyolefine GmbH Werk Wesseling - Wesseling (DE)
+7910008,INEOS Manufacturing Deutschland GmbH - Köln (DE)
+7910009,RUHR OEL GmbH - Gelsenkirchen (DE)
+7910010,BASF - Ludwigshafen (DE)
+7910011,"REPSOL PETROLEO, S.A. - Puertollano (Ciudad Real) (ES)"
+7910012,"DOW CHEMICAL IBÉRICA, S.A. - La Pobla de Mafumet (Tarragona) (ES)"
+7910013,"REPSOL QUIMICA, S.A. - El Morell (Tarragona) (ES)"
+7910014,"Borealis Polymers Oy, Olefiinituotanto - Porvoo (FI)"
+7910015,TOTAL Raffinage France - Feyzin (FR)
+7910016,DOW Benelux B.V. - HOEK (NL)
+7910019,TOTAL PETROCHEMICALS FRANCE GONFREVILLE - GONFREVILLE-L'ORCHER (FR)
+7910020,NAPHTACHIMIE - MARTIGUES (FR)
+7910021,BASELL POLYOLEFINES France SAS - BERRE-L'ETANG (FR)
+7910022,"REPSOL Polímeros, Lda. - SINES (PT)"
+7910023,Borealis AB - STENUNGSUND (SE)
+7910026,Shell Nederland Chemie B.V. - Moerdijk (NL)
+7910027,Chemelot - Geleen (NL)
+7910028,Ineos Olefins - STATHELLE (NO)
+7910029,POLIMERI EUROPA FRANCE SAS - Mardyck (FR)
+7910030,TOTAL RAFFINADERIJ ANTWERPEN - Antwerpen (BE)
+7910031,"UNIPETROL RPA, s.r.o. - Litvínov (CZ)"
+7910032,MOL Nyrt. - Tiszaújváros (HU)
+7910033,Polski Koncern Naftowy ORLEN S.A. - Plock (PL)
+7910034,"Slovnaft, a.s. - Bratislava (SK)"
+7910035,"Shell Deutschland Oil GmbH Rheinland Raffinerie, Werk Süd - Wesseling (DE)"
+7910036,Ineos project one - Antwerpen (BE)
+1,voestalpine Stahl Donawitz GesmbH
+2,voestalpine Stahl GmbH
+30,APERAM STAINLESS BELGIUM
+33,APERAM STAINLESS BELGIUM SA
+42,DUFERCO LA LOUVIERE sa
+45,INDUSTEEL BELGIUM S.A.
+49,THY MARCINELLE sa
+56,ARCELORMITTAL BELGIUM - GENT
+71,Stomana Indastri AD
+79,"VÍTKOVICE STEEL, a.s."
+81,Provozovna Trinec
+94,ArcelorMittal Ostrava a.s.
+113,Saarstahl AG - Werk Völklingen
+114,AG der Dillinger Hüttenwerke
+116,ROGESA Roheisengesellschaft Saar mbH
+124,ArcelorMittal Hamburg GmbH
+125,Salzgitter Flachstahl GmbH Werk Salzgitter
+127,Peiner Träger GmbH
+136,Georgsmarienhütte GmbH
+139,ArcelorMittal Bremen GmbH
+143,Hüttenwerke Krupp Mannesmann GmbH
+148,ThyssenKrupp Steel Europe AG Werk Schwelgern
+153,DK Recycling und Roheisen GmbH
+159,ArcelorMittal Ruhrort GmbH Werk Ruhrort
+188,Deutsche Edelstahlwerke GmbH Werk Siegen
+196,Buderus Edelstahl GmbH
+229,Lech-Stahlwerk GmbH
+233,H.E.S. Hennigsdorfer Elektrostahlwerke GmbH
+236,ArcelorMittal Eisenhüttenstadt GmbH
+237,B.E.S. Brandenburger Elektrostahlwerke GmbH
+265,Stahlwerk Thüringen GmbH
+274,ESF Elbe-Stahlwerke Feralpi GmbH
+314,"ACERINOX, S.A."
+322,ARCELORMITTAL ESPAÑA - PLANTA SIDERÚRGICA DE AVILÉS Y GIJÓN
+327,"GLOBAL STEEL WIRE, S.A."
+328,SIDENOR INDUSTRIAL PLANTA DE REINOSA
+362,"A.G.SIDERÚRGICA BALBOA, S.A."
+382,"ARCELOR OLABERRIA, S.L. (ACERALIA PERFILES OLABERRÍA, S.L.)"
+383,"ACERÍA COMPACTA DE BIZKAIA, S.A. (ACERÍA COMPACTA DE BIZKAIA)"
+385,"SIDENOR INDUSTRIAL, S.L. (FABRICA DE BASAURI)"
+437,"Outokumpu Chrome Oy, Outokumpu Stainless Oy, Tornion tehtaat"
+438,"SSAB Europe Oy (ent. RUUKKI METALS OY), Raahen terästehdas"
+478,SAM Neuves Maisons
+479,SAINT GOBAIN PAM (usine et fonderie)
+500,ArcelorMittal FOS
+504,SAM MONTEREAU
+505,ITON-SEINE
+553,ARCELORMITTAL ATLANTIQUE et LORRAINE SITE DE DUNKERQUE
+565,ISD Kokszoló Kft.
+588,COGNE ACCIAI SPECIALI S.p.A.
+595,Tenaris Dalmine – Stabilimento di Dalmine
+596,O.R.I. MARTIN S.P.A.
+597,ALFA ACCIAI SPA
+608,Riva Acciaio S.p.A. Stabilimento di Verona
+618,FERRIERE NORD STABILIMENTO DI OSOPPO
+636,ACCIAI SPECIALI TERNI S.P.A. - stabilimento di TERNI
+653,ILVA S.P.A. Stabilimento di Taranto
+683,Feralpi Siderurgica S.p.A.
+708,'LIEP?JAS METALURGS' AS
+729,Tata Steel IJmuiden BV
+742,Celsa Armeringsstål AS
+770,"ArcelorMittal Poland S.A., Oddzial w Krakowie"
+773,CMC Poland Sp. z o. o.
+774,"ArcelorMittal Poland S.A., Oddzial w Dabrowie Górniczej"
+785,"ISD HUTA CZESTOCHOWA Sp. z o.o., Zaklad Stalownia"
+793,"Celsa ""Huta Ostrowiec"" Sp. z o.o."
+794,ARCELORMITTAL WARSZAWA Sp. z o.o.
+822,"SN Seixal - Siderurgia Nacional, S.A."
+825,"SN Maia - Siderurgia Nacional, S.A"
+848,S.C. MECHEL TARGOVISTE S.A.
+896,OVAKO Hofors AB
+897,SSAB Oxelösund AB
+898,SSAB EMEA AB i Luleå
+945,"Sahaviriya Steel Industries Uk Limited, Teesside Integrated Iron And Steelworks"
+1189,U.S.Steel s.r.o.
+1262,Port Talbot Steel Works
+1271,ArcelorMittal Belval & Differdange (Site de Differdange)
+1272,ArcelorMittal Belval & Differdange (Site de Belval)
+1498,SC ARCELORMITTAL GALATI SA
+1511,Scunthorpe Intergrated Iron And Steel Works
+1621,Breitenfelder Edelstahl Mitterdorf
+1674,Stahlwerk Marienhütte GmbH
+1853,POLDI s.r.o.
+1867,PILSEN STEEL - Elektrické obloukové pece
+1927,Elektrostahlwerk einschließlich Strangießanlage
+1950,Elektrostahlwerk Witten
+1983,Einheitliche Anlage Elektrostahlwerk
+2044,Elektrostahlwerk Trier
+2062,"Schmelzen, Gießen und Schmieden"
+2081,Stahlwerk Kehl
+2234,Elektrostahlwerk Lingen
+2303,Elektrostahlwerke Gröditz
+2318,Elektrostahlwerk Bous
+2355,Schmelz- und Giessbetrieb Siegen Eintracht
+2490,"Arcelor Mittal Zaragoza, S. A."
+2543,Fábrica de Zumarraga
+2548,"TUBOS REUNIDOS INDUSTRIAL, SLU"
+2557,"Corrugados Getafe, S.L."
+2572,Fábrica de Bergara
+2586,"Aceros Inoxidables Olarra, S.A."
+2632,"Megasa Siderúrgica, S.L."
+2664,"Gerdau Aceros Especiales Europa, S.L.-Pl Azkoitia"
+2768,"Productos Tubulares, S.A."
+2923,Acería de Álava S.A.
+3183,Imatran terästehdas
+3253,LAMINES MARCHANDS EUROPEENS
+3282,INDUSTEEL FRANCE - CREUSOT
+3296,AUBERT & DUVAL
+3298,ASCO INDUSTRIES - Usine d' Hagondange
+3303,APERAM ALLOYS IMPHY
+3307,UGITECH SA - Site d'Ugine
+3319,ASCOMETAL - Usine des Dunes
+3355,SAS ERASTEEL COMMENTRY
+3359,INDUSTEEL FRANCE - CHATEAUNEUF
+3373,ASCO INDUSTRIES - Usine de Fos-sur-Mer
+3391,Firminy Plant
+3392,V&M France - ACIERIE DE ST SAULVE
+3565,Outokumpu Stainless Ltd
+3566,Sheffield Forgemasters Steel Melting Shop
+3627,??????? ?????????? ??????????? ??????? ?.?.
+3629,??????????? ??????? ?.?. ??????????? ??????????
+3632,??????????? ??????? ?.?. - ??????????? ???????????
+3635,???????????? ?.?.
+3709,SOVEL ???????? ???????? ???????????? ?????? ?.?.
+3761,Ózdi Acélmuvek Kft.
+3781,DAM 2004 Acél- és Hengermu Ker. és Szolg. Kft.
+3809,Stabilimento di Bolzano
+3814,ACCIAIERIE VENETE S.p.A. Stabilimento di Sarezzo
+3819,Stabilimento di Caronno Pertusella
+3851,Stabilimento di Vicenza
+3880,Metalcam S.p.A.
+3896,OLIFER- ACP SPA STABILIMENTO DI CIVIDATE AL PIANO
+3905,Stabilimento di Odolo ( BS )
+3923,Stabilimento Siderpotenza - Potenza
+3924,ACCIAIERIE VENETE STABILIMENTO DI CAMIN
+3938,ASO SIDERURGICA SRL
+3956,RIVA Acciaio - Stabilimento di Lesegno
+3960,ACCIAIERIE DI SICILIA S.p.A.
+3965,STEFANA  S.p.A.  STABILIMENTO  DI  OSPITALETTO
+3973,Acciaieria Arvedi S.p.A.
+3978,NLMK VERONA S.P.A.
+3980,SAN ZENO ACCIAI - DUFERCO SRL
+4078,Stabilimento di Lovere
+4097,ITALFOND SPA
+4153,AFV ACCIAIERIE BELTRAME SPA
+4159,LEALI STEEL SPA - Stabilimento di Borgo Valsugana
+4228,AFV ACCIAIERIE BELTRAME SPA
+4332,Ruigenhil Vastgoed B.V. Nedstaal BKG 1
+4456,STALOWNIA
+4466,Walcownia ArcelorMittal Chorzów
+4556,Ferrostal Labedy Sp. z o.o.
+4699,ARCELORMITTAL HUNEDOARA SA
+4700,SC Ductil Steel SA Buzau-Punct de Lucru Otelu Rosu
+4742,SC SILCOTUB SA Pct de lucru Calarasi
+4749,TMK-Resita SA
+4881,Scana Steel Björneborg AB
+4931,Ovako Bar AB
+4942,AB Sandvik Materials Technology
+4960,Hagfors Jernverk
+4976,"Acroni, d.o.o."
+4978,Metal Ravne d.o.o.
+4996,STORE STEEL D.O.O.
+5006,"?eleziarne Podbrezová, a.s."
+5013,"SLOVAKIA STEEL MILLS, a.s. v konkurze"
+5313,RÜNDEROTH
+5340,PAMIERS
+5341,GARGENVILLE
+5354,BAYONNE
+5365,LIEGE-SERAING
+5379,"ALLOY STEEL RODS, SHEFFIELD"
+5391,"TREMORFA, CARDIFF"
+5405,"ALDWARKE, ROTHERHAM"
+5409,UDINE
+5412,"PIOMBINO, LI"
+5440,LEGAZPIA
+5441,"CASTELLBISBAL, BARCELONA"
+5446,AZPEITIA
+5457,GERLAFINGEN
+5458,EMMENBRÜCKE
+5469,SÖDERFORS
+5478,KATOWICE
+5492,BOHUMIN
+5493,HRADEK
+5502,SISAK
+5503,MÜLHEIM/RUHR
+5509,DIFFERDANGE
+7910037,INEOS Manufacturing Scotland Limited - Grangemouth (UK)
+4001408,Ruhr Oel GmbH Werk Horst
+4001445,TotalEnergies Raffinerie Mitteldeutschland Leuna (POX)
+4001573,Equinor Tjeldbergodden Metanolfabrikk
+63,Trakya Glass Bulgaria EAD (Flat Glass Plant) - Targovishte
+83,AGC Czech a.s. - Teplice
+244,Guardian Flachglas GmbH - Thalheim
+374,"Guardian Navarra S.A. - Tudela, Navarra"
+567,Guardian Oroshaza - Oroshaza
+631,Saint Gobain Glass Italia Spa - Pisa
+674,Verallia Saint-Gobain Vetri SpA - Lonigo (Vicenza)
+705,Guardian Luxguard I S.A. - Bascharage
+725,O-I Europe (Maastricht plant) - Maastricht
+791,SAINT-GOBAIN GLASS POLSKA - DABROWA GORNICZA
+853,SAINT-GOBAIN GLASS ROMANIA SRL - Calarasi
+934,"Guardian Industries UK LTD - Goole, East Riding of Yorkshire"
+1062,Euroglas S. A. - Hombourg
+1629,Stölzle-Oberglas GmbH - Köflach
+1701,AGC Kempenglas - Mol
+1722,"MDVerre, La Manufacture de Verre - Ghlin"
+1792,Rubin JSC - Novi Pazar
+1859,O-I Czech Republic - Dubi (Teplice)
+2256,O-I Glasspack Bernsdorf - Bernsdorf
+2433,Ardagh Glass Holmegaard A/S - Naestved
+2456,"O-I Estland - Jarvakandi Klaas Ltd - Jarvakandi, Rapla County"
+2495,"VICRILA, S.A. - Lamiako-Leioa (Vizcaya)"
+3725,Vetropack Straza d.d. - Hum na Sutli
+3748,O-I Hungary - Manufacturing - Oroshaza
+4255,AB Guartis - Panevežys
+4554,Ardagh Group (Wyszkow) - Wyszkow
+4611,"Verallia SAINT-GOBAIN MONDEGO, S.A. - Figueira da Foz"
+4692,S.C. Stirom s.a. - Bucharest
+4843,Orrefors Glasbruk
+4943,Ardagh Glass Nordic - Limmared
+4994,STEKLARNA ROGAŠKA D.O.O. - Rogaška Slatina
+5016,"RONA, a.s. - Lednické Rovne"
+5028,Vetropack Nemsová - Nemšová
+5614,Welzheim
+5617,Saint Gobain Isover Etten-Leur
+5619,GLASMANUFAKTUR JANŠTEJN
+5626,Cristalleries de Saint-Louis - Saint-Louis-lès-Bitche
+5633,ATON LUCE s.r.l.
+5636,Asa Glass
+5642,"Vista Alegre Atlantis, SA"
+5646,Nulife Glass - Chesire
+5648,Cumbria Crystal Ltd.
+1003380,Stoelzle Masnières - Masnieres
