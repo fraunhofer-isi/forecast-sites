@@ -13,8 +13,10 @@ from input.csv_to_sqlite import csv_to_sqlite
 from input.input_mode import InputMode
 from mesa_wrapper.mesa_server import MesaServer
 from region.region_factory import RegionFactory
+from result.ammonia_methanol_iamc.ammonia_methanol_iamc_exporter import export_ammonia_methanol_iamc
 from result.collecting_result_visitor import CollectingResultVisitor
 from result.product_route_share_export import export_product_route_shares
+from result.sector_iamc.configured_sectors import export_configured_sectors_iamc
 from result.shape_file_visitor import ShapeFileVisitor
 from utils import config_utils, database_utils, logging_utils
 
@@ -84,6 +86,9 @@ def _simulate_scenario(
     )
     mesa_server.run()  # Also see MesaSimulation.step() for the main simulation steps
     export_product_route_shares(id_scenario, simulation_options)
+    # Sector IAMC exports; each one returns without output if the database has no data of its sector.
+    export_configured_sectors_iamc(id_scenario, simulation_options)
+    export_ammonia_methanol_iamc(id_scenario, simulation_options)
 
 
 if __name__ == '__main__':

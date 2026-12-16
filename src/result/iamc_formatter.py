@@ -66,8 +66,18 @@ def pivot_iamc_wide_table(df: pd.DataFrame, *, variable_column_name: str = 'vari
 
 
 def save_iamc_table(df: pd.DataFrame, output_directory: Path, table_name: str) -> None:
-    sqlite_path = output_directory / 'output.sqlite'
     index_columns = ['model', 'scenario', 'region', 'variable', 'unit']
+    save_wide_table(df, output_directory, table_name, index_columns)
+
+
+def save_wide_table(df: pd.DataFrame, output_directory: Path, table_name: str, index_columns: list[str]) -> None:
+    """
+    Write a wide table (index_columns + one column per year) to output.sqlite and to an Excel file.
+
+    Rows of other scenarios already in the table are kept: the exporters run once per scenario
+    into the same output directory.
+    """
+    sqlite_path = output_directory / 'output.sqlite'
     connection = sqlite3.connect(sqlite_path)
     try:
         merged_df = _merge_existing_iamc_table(connection, table_name, df, index_columns)
