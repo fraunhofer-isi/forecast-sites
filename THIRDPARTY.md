@@ -747,7 +747,7 @@ Apache License
 ----------------------------------------
 
 Package: PyYAML
-Version: 6.0.4
+Version: 6.0.5
 License: MIT License
 URL: https://pyyaml.org/
 
@@ -5086,7 +5086,7 @@ ISC LICENSE
 ----------------------------------------
 
 Package: platformdirs
-Version: 4.14.10
+Version: 4.16.0
 License: MIT
 URL: https://github.com/tox-dev/platformdirs
 
@@ -5735,7 +5735,7 @@ limitations under the License.
 ----------------------------------------
 
 Package: pyparsing
-Version: 3.3.3
+Version: 3.3.4
 License: MIT
 URL: https://github.com/pyparsing/pyparsing/
 
@@ -8761,7 +8761,7 @@ Apache License
 ----------------------------------------
 
 Package: tqdm
-Version: 4.70.1
+Version: 4.70.2
 License: MPL-2.0 AND MIT
 URL: https://tqdm.github.io
 
@@ -9405,7 +9405,7 @@ Apache License
 ----------------------------------------
 
 Package: urllib3
-Version: 2.8.0
+Version: 2.8.1
 License: MIT
 URL: https://urllib3.readthedocs.io
 
